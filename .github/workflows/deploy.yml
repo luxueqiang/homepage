@@ -25,10 +25,6 @@ jobs:
           path: .scholar-citations
           key: scholar-citations-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: scholar-citations-${{ runner.os }}-
-      - name: Enable GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Install, build, and upload
         uses: withastro/action@v3
         env:
