@@ -4,7 +4,7 @@ pageTitle: "Curriculum Vitae"
 slug: "cv"
 pageSubtitle: "B.Eng., M.Sc., Ph.D. · Geotechnical Engineering"
 experience:
-  - role: "Research Assistant"
+  - role: "Assistant Professor"
     institution: "Institute of Mountain Hazards and Environment (IMHE), Chinese Academy of Sciences, Chengdu, China"
     period: "2024 – Present"
     description: "Research on geological hazards, with a focus on landslide and moraine dam breaching mechanisms, outburst floods, and hazard assessment."

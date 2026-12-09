@@ -85,7 +85,7 @@ const page = Astro.props;
 {page.kind === "tags" && (
     <BaseLayout title="标签">
         <h1 class="page-title">标签</h1>
-        <div class="flex flex-wrap gap-3 mt-8">
+        <div class="tag-grid">
             {page.tags.map(tag => <Tag name={tag.name} count={tag.count} />)}
         </div>
     </BaseLayout>

@@ -3,7 +3,7 @@ import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, Ana
 export const SITE: SiteConfig = {
     website: "https://luxueqiang.ac.cn/",
     author: "XUEQIANG LU",
-    desc: "Personal academic homepage of Xueqiang Lu — PhD researcher in geological hazards, landslide and moraine dam breaching, and outburst floods.",
+    desc: "Personal academic homepage of Xueqiang Lu — Assistant Professor specializing in geological hazards, landslide and moraine dam breaching, and outburst floods.",
     title: "XUEQIANG LU",
     ogImage: "xueqiang-lu.jpeg",
     postPerPage: 5,
