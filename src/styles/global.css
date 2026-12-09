@@ -696,15 +696,15 @@ a:hover,
 }
 
 .prose a {
-    color: inherit;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 4px;
-    font-weight: 600;
-    transition: color 0.2s ease;
+    font-weight: inherit;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .prose a:hover {
-    color: var(--accent);
+    opacity: 0.75;
 }
 
 .prose code {

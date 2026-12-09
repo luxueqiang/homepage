@@ -19,13 +19,13 @@ My research aims to improve the scientific understanding of natural dam failures
 
 ## Recent News
 
-- **Nov. 11, 2022:** Our research on "Landslide Dam Breaches" was featured as an **AGU Weekly Highlight**. [Original website](https://mp.weixin.qq.com/s/luNUv63HjJNh0ZP3_bmnjA)
-- **Jul. 11, 2022:** The ANSO (Alliance of National and International Science Organizations) highlighted our research on "Wave Overtopping" published in *Engineering Geology*. [Original website](https://mp.weixin.qq.com/s/v0rB57e-skuW0uVD4rnczQ)
+- **Nov. 11, 2022:** Our research on "Landslide Dam Breaches" was featured as an **AGU Weekly Highlight**. [\[Original website\]](https://mp.weixin.qq.com/s/luNUv63HjJNh0ZP3_bmnjA)
+- **Jul. 11, 2022:** The ANSO (Alliance of National and International Science Organizations) highlighted our research on "Wave Overtopping" published in *Engineering Geology*. [\[Original website\]](https://mp.weixin.qq.com/s/v0rB57e-skuW0uVD4rnczQ)
 
 ## Academic Visits
 
-- **2023.06 – 2023.07**, Helmholtz-Centre Potsdam, German Research Centre for Geosciences (GFZ), Germany 🇩🇪, invited visit. [photo](https://drive.google.com/file/d/1pOPXEZa1i6nu5qap0QV_43L4eJJfWhvj/view?usp=sharing)
-- **2023.06 – 2023.07**, Illgraben, Switzerland 🇨🇭, field trip. [photo](https://drive.google.com/file/d/1ETNpYJ2uZH3z9kPiiadaM6VNMt8PJK81/view?usp=sharing)
+- **2023.06 – 2023.07**, Helmholtz-Centre Potsdam, German Research Centre for Geosciences (GFZ), Germany 🇩🇪, invited visit. [\[photo\]](https://drive.google.com/file/d/1pOPXEZa1i6nu5qap0QV_43L4eJJfWhvj/view?usp=sharing)
+- **2023.06 – 2023.07**, Illgraben, Switzerland 🇨🇭, field trip. [\[photo\]](https://drive.google.com/file/d/1ETNpYJ2uZH3z9kPiiadaM6VNMt8PJK81/view?usp=sharing)
 
 ---
 
