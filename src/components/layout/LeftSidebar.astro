@@ -13,7 +13,7 @@ const bioCollection = await getCollection(language === "zh" ? "bioZh" : "bio");
 const bio = bioCollection[0]?.data;
 ---
 
-<aside class="sidebar profile-sidebar max-lg:flex-row max-lg:flex-wrap max-lg:gap-3 max-md:gap-2" transition:name={`profile-${language}`} transition:persist>
+<aside class="sidebar profile-sidebar max-lg:flex-row max-lg:flex-wrap max-lg:gap-3 max-md:gap-2" transition:name={`profile-${language}`} transition:persist transition:animate="none">
     <div class="profile-content flex flex-col items-center text-center max-lg:flex-row max-lg:text-left max-lg:gap-3 max-lg:items-center max-md:gap-2">
         {bio?.avatar && (
             <Image
