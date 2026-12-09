@@ -48,7 +48,8 @@
 
 1. 在 Google Cloud 启用 Google Analytics Data API，为读取服务创建服务账号，并在 GA4 媒体资源 `437463510` 的访问权限管理中授予它 **Viewer** 权限。[Google 指南](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
 2. 解压 [GeoNames cities500](https://download.geonames.org/export/dump/cities500.zip)。运行 `npm ci --prefix scripts/visitor-map`，再运行 `GEONAMES_CITIES_FILE=/路径/cities500.txt GOOGLE_APPLICATION_CREDENTIALS=/路径/服务账号凭据.json npm start --prefix scripts/visitor-map`。凭据保存在项目目录之外。本地 Astro 预览读取 `http://127.0.0.1:4323/visitors`。如媒体资源共用多个站点，设置 `GA4_STREAM_ID` 为旧站数据流的数字 ID。
-3. 线上统计与刷新快照：在仓库 **Settings → Secrets and variables → Actions → Variables** 添加 `PUBLIC_GA4_ID=G-NXWEYZXBF3`，否则新站不会记录新访问，快照也不会有新数据。刷新快照时保持本地服务运行，执行 `npm run visitor-map:snapshot`，然后提交并推送 `public/visitor-data.json`；线上会显示“快照更新于 …”。如果以后把读取服务部署为 HTTPS，再添加 `PUBLIC_VISITOR_MAP_URL`（服务的 `/visitors` 地址），线上会优先使用实时服务而不是快照。服务账号凭据只放在后台。
+3. 线上统计与刷新快照：在仓库 **Settings → Secrets and variables → Actions → Variables** 添加 `PUBLIC_GA4_ID=G-NXWEYZXBF3`，否则新站不会记录新访问，快照也不会有新数据。手动刷新快照时保持本地服务运行，执行 `npm run visitor-map:snapshot`，然后提交并推送 `public/visitor-data.json`；线上会显示“快照更新于 …”。如果以后把读取服务部署为 HTTPS，再添加 `PUBLIC_VISITOR_MAP_URL`（服务的 `/visitors` 地址），线上会优先使用实时服务而不是快照。服务账号凭据只放在后台。
+4. 每天自动刷新：在仓库 **Settings → Secrets and variables → Actions → Secrets** 添加 `GOOGLE_SERVICE_ACCOUNT_JSON`，值为服务账号 JSON 文件的完整内容（不是 Variables）。`Refresh visitor map snapshot` 工作流每天 01:23 UTC 运行：生成快照、数据有变化才提交 `public/visitor-data.json`，然后触发部署。媒体资源共用多个站点时，可在 Variables 添加 `GA4_STREAM_ID`；默认属性 ID 为 `437463510`，也可以用 `GA4_PROPERTY_ID` 覆盖。未配置 `GOOGLE_SERVICE_ACCOUNT_JSON` 时该工作流会自动跳过。
 
 [![Astro](https://img.shields.io/badge/ASTRO-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind](https://img.shields.io/badge/TAILWIND-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)

@@ -1,0 +1,83 @@
+name: Refresh visitor map snapshot
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: visitor-map-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check GA credentials
+        id: credentials
+        env:
+          CREDENTIALS: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$CREDENTIALS" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GOOGLE_SERVICE_ACCOUNT_JSON is not set; skipping the visitor snapshot refresh."
+          fi
+
+      - name: Set up Node.js
+        if: steps.credentials.outputs.available == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install visitor-map dependencies
+        if: steps.credentials.outputs.available == 'true'
+        run: npm ci --prefix scripts/visitor-map
+
+      - name: Download GeoNames cities
+        if: steps.credentials.outputs.available == 'true'
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/cities500.zip" https://download.geonames.org/export/dump/cities500.zip
+          unzip -q "$RUNNER_TEMP/cities500.zip" -d "$RUNNER_TEMP/geonames"
+
+      - name: Generate snapshot
+        if: steps.credentials.outputs.available == 'true'
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GEONAMES_CITIES_FILE: ${{ runner.temp }}/geonames/cities500.txt
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_STREAM_ID: ${{ vars.GA4_STREAM_ID }}
+        run: node scripts/visitor-map/snapshot.mjs
+
+      - name: Commit snapshot
+        if: steps.credentials.outputs.available == 'true'
+        id: commit
+        run: |
+          if git diff --quiet -- public/visitor-data.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Visitor snapshot unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/visitor-data.json
+          git commit -m "chore: refresh visitor map snapshot"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deployment
+        if: steps.credentials.outputs.available == 'true' && steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
