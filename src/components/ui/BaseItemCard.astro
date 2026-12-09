@@ -29,7 +29,7 @@ const { title, href, publicationType, description, date, authors, correspondingA
 <article class="card">
     <div class="card-content">
         <a href={href} class="card-title">
-            {publicationType && (publicationType === "conference" ? "[C] " : "[J] ")}{title}
+            {title}{publicationType && (publicationType === "conference" ? ", [C]" : ", [J]")}
         </a>
 
         <div class="card-meta">
