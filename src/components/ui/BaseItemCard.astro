@@ -17,11 +17,12 @@ interface Props {
     extraInput?: string;
     tags?: string[];
     externalUrl?: string;
+    externalLinkLabel?: string;
     doi?: string;
     googleScholar?: ListingItem["googleScholar"];
 }
 
-const { title, href, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, doi, googleScholar } = Astro.props;
+const { title, href, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, externalLinkLabel, doi, googleScholar } = Astro.props;
 ---
 
 <article class="card">
@@ -56,7 +57,7 @@ const { title, href, description, date, authors, correspondingAuthor, isJournal,
         externalUrl && (
             <div class="flex-shrink-0">
                 <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link">
-                    {languageFor(Astro.url.pathname) === "zh" ? "查看" : "View"}
+                    {externalLinkLabel ?? (languageFor(Astro.url.pathname) === "zh" ? "查看" : "View")}
                 </a>
             </div>
         )

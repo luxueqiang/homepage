@@ -712,7 +712,8 @@ a:hover,
     font-weight: 800;
 }
 
-.prose a {
+.prose a,
+.publication-list .card-link {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -720,7 +721,8 @@ a:hover,
     transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-.prose a:hover {
+.prose a:hover,
+.publication-list .card-link:hover {
     opacity: 0.75;
 }
 

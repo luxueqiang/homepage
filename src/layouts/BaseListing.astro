@@ -58,7 +58,11 @@ const groups = collection === "publications" ? [
             )}
             {items.map((entry: any) => {
                 const item = getListingItem(entry);
-                return <BaseItemCard {...item} href={languageUrl(`/${collection}/${entry.id}`, language)} />;
+                return <BaseItemCard
+                    {...item}
+                    href={languageUrl(`/${collection}/${entry.id}`, language)}
+                    externalLinkLabel={collection === "publications" ? "Original Link" : undefined}
+                />;
             })}
         </section>
     ))}
