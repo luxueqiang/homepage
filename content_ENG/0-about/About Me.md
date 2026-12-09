@@ -2,7 +2,7 @@
 # 首页右侧的大标题和副标题。
 pageTitle: "About Me"
 slug: "about-me"
-pageSubtitle: ""
+pageSubtitle: "An overview of my research, news, and academic activities."
 # 所有页面左侧的姓名、头像、简介和单位。头像文件放在 public 目录。
 name: "XUEQIANG LU"
 avatar: "xueqiang-lu.jpeg"
@@ -11,7 +11,7 @@ location: "Chengdu, China"
 institution: "IMHE, CAS"
 ---
 
-**Research Interests and Expertise:** I am a PhD researcher specializing in geological hazards, with a particular focus on the mechanisms of breaching in landslide and moraine dams and the resulting outburst floods. My research integrates experimental investigations and numerical modeling to enhance our understanding of dam failure processes and their downstream impacts.
+I am a PhD researcher specializing in geological hazards, with a particular focus on the mechanisms of breaching in landslide and moraine dams and the resulting outburst floods. My research integrates experimental investigations and numerical modeling to enhance our understanding of dam failure processes and their downstream impacts.
 
 In my experimental work, I have designed and developed a custom instrumented flume capable of real-time monitoring of dynamic (force plate) and seismic (geophones) signals during dam breaching and outburst flood events. This setup allows for a detailed analysis of the physical and mechanical processes governing breach initiation and evolution. On the numerical side, I employ depth-averaged continuum models in combination with computational fluid dynamics (CFD) tools such as OlaFOAM and OpenFOAM to simulate breach dynamics and flood wave propagation.
 
