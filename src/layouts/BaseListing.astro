@@ -61,7 +61,7 @@ const groups = collection === "publications" ? [
                 return <BaseItemCard
                     {...item}
                     href={languageUrl(`/${collection}/${entry.id}`, language)}
-                    externalLinkLabel={collection === "publications" ? "Original Link" : undefined}
+                    externalLinkLabel={collection === "publications" ? "[Original Link]" : undefined}
                 />;
             })}
         </section>
