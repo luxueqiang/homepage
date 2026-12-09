@@ -6,7 +6,7 @@ pageSubtitle: "An overview of my research, news, and academic activities."
 # 所有页面左侧的姓名、头像、简介和单位。头像文件放在 public 目录。
 name: "XUEQIANG LU"
 avatar: "xueqiang-lu.jpeg"
-shortBio: "Assistant Professor"
+shortBio: "Ph.D, Assistant Professor"
 location: "Chengdu, China"
 institution: "IMHE, CAS"
 ---
