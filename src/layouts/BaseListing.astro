@@ -1,8 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BaseItemCard from "../components/ui/BaseItemCard.astro";
 import Icon from "../components/ui/Icon.astro";
+import { SITE } from "../config";
 import { languageFor, languageUrl } from "../utils/language";
 import { getListingItem } from "../utils/adapters";
 
@@ -26,16 +27,27 @@ const sortedEntries = entries.sort((a: any, b: any) => {
     const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
     return dateB - dateA;
 });
+
+const authorSeparator = /\s*(?:[,;]|\band\b)\s*/i;
+const normalizeAuthor = (name: string) => name.toLowerCase().replace(/[\s-]/g, "");
+const siteAuthor = normalizeAuthor(SITE.author);
+function isLeadPublication({ data }: CollectionEntry<"publications" | "publicationsZh">) {
+    const firstAuthor = data.author?.split(authorSeparator, 1)[0] ?? "";
+    const correspondingAuthors = data.corresponding_author?.split(authorSeparator) ?? [];
+    return normalizeAuthor(firstAuthor) === siteAuthor ||
+        correspondingAuthors.some((name) => normalizeAuthor(name) === siteAuthor);
+}
+
 const groups = collection === "publications" ? [
     {
-        heading: chinese ? "期刊论文" : "Journal Articles",
-        icon: "Paper",
-        items: sortedEntries.filter((entry: any) => entry.data.publication_type !== "conference"),
+        heading: chinese ? "第一／通讯作者" : "First or Corresponding Author",
+        icon: "GraduationCap",
+        items: sortedEntries.filter(isLeadPublication),
     },
     {
-        heading: chinese ? "会议论文" : "Conference Papers",
-        icon: "Presentation",
-        items: sortedEntries.filter((entry: any) => entry.data.publication_type === "conference"),
+        heading: chinese ? "其他论文" : "Other Publications",
+        icon: "Paper",
+        items: sortedEntries.filter((entry: CollectionEntry<"publications" | "publicationsZh">) => !isLeadPublication(entry)),
     },
 ] : [{ heading: undefined, icon: undefined, items: sortedEntries }];
 ---
@@ -61,6 +73,7 @@ const groups = collection === "publications" ? [
                 return <BaseItemCard
                     {...item}
                     href={languageUrl(`/${collection}/${entry.id}`, language)}
+                    publicationType={collection === "publications" ? entry.data.publication_type : undefined}
                     externalLinkLabel={collection === "publications" ? "[Original Link]" : undefined}
                 />;
             })}

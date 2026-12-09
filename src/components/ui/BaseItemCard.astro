@@ -9,6 +9,7 @@ import CardByline from "./CardByline.astro";
 interface Props {
     title: string;
     href: string;
+    publicationType?: "journal" | "conference";
     description?: string;
     date?: string;
     authors?: string;
@@ -22,12 +23,14 @@ interface Props {
     googleScholar?: ListingItem["googleScholar"];
 }
 
-const { title, href, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, externalLinkLabel, doi, googleScholar } = Astro.props;
+const { title, href, publicationType, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, externalLinkLabel, doi, googleScholar } = Astro.props;
 ---
 
 <article class="card">
     <div class="card-content">
-        <a href={href} class="card-title">{title}</a>
+        <a href={href} class="card-title">
+            {publicationType && (publicationType === "conference" ? "[C] " : "[J] ")}{title}
+        </a>
 
         <div class="card-meta">
             <CardByline {date} {authors} {correspondingAuthor} />
