@@ -40,7 +40,7 @@ function isLeadPublication({ data }: CollectionEntry<"publications" | "publicati
 
 const groups = collection === "publications" ? [
     {
-        heading: chinese ? "第一／通讯作者" : "First or Corresponding Author",
+        heading: chinese ? "第一／通讯作者" : "First / Corresponding Author",
         icon: "GraduationCap",
         items: sortedEntries.filter(isLeadPublication),
     },
@@ -64,7 +64,7 @@ const groups = collection === "publications" ? [
         <section class:list={["item-list", { "publication-list": collection === "publications" }]} aria-label={heading}>
             {heading && icon && (
                 <h2 class="title-lg publication-section-title">
-                    <span aria-hidden="true"><Icon name={icon} size="1em" class="card-meta-icon" /></span>
+                    <span class="flex shrink-0" aria-hidden="true"><Icon name={icon} size="1em" /></span>
                     {heading}
                 </h2>
             )}
