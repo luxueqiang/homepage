@@ -42,6 +42,8 @@
 
 本地首次启动使用 Waline 官方的[空白 SQLite 数据库模板](https://github.com/walinejs/waline/blob/main/assets/waline.sqlite)。
 
+线上评论使用 Cloudflare Turnstile 验证。GitHub Actions 的 `PUBLIC_WALINE_TURNSTILE_KEY` 和 Waline Worker 的 `TURNSTILE_KEY` 使用同一个公开站点密钥，`TURNSTILE_SECRET` 只保存在 Worker 的 Secrets 中。
+
 ## 访客地图
 
 中英文主页的地图显示最近 30 分钟和历史访客城市。本地预览读取本机 `http://127.0.0.1:4323/visitors` 的实时服务；线上没有公开服务时，读取提交在仓库里的快照 `public/visitor-data.json`，并在页面下方显示数据更新时间。城市中心坐标来自 [GeoNames](https://www.geonames.org/export/)，找不到坐标的城市仍会显示在列表里。地图底图来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)。
