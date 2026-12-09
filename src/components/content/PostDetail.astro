@@ -1,7 +1,6 @@
 ---
 import BaseDetail from "../../layouts/BaseDetail.astro";
 import ShareButtons from "../ui/ShareButtons.astro";
-import PostComments from "./PostComments.astro";
 import { getReadingTime } from "../../utils/readingTime";
 import { languageFor, languageUrl } from "../../utils/language";
 import { SITE } from "../../config";
@@ -14,7 +13,6 @@ const postUrl = new URL(languageUrl(`/posts/${post.id}`, language), SITE.website
 ---
 
 <BaseDetail collection="posts" id={post.id} readingTime={readingTime}>
-    <PostComments slot="footer" postId={post.id} />
     <nav
         slot="footer"
         class="post-navigation container-narrow flex justify-between mt-24 pt-12 gap-8"

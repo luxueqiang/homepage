@@ -30,13 +30,15 @@
 
 正式发布时，在新网站仓库的 **Settings → Secrets and variables → Actions** 添加 `SERPAPI_KEY`。GitHub Pages 工作流每天通过 [SerpApi 的 Google Scholar 论文接口](https://serpapi.com/google-scholar-author-citation) 更新统计并重新发布。未配置密钥或查询暂时失败时，页面显示最近成功读取或手动确认的次数。本地调试也可以从启动 Astro 的终端设置这个环境变量。密钥仅供服务端使用。
 
-## 博客匿名评论
+## 匿名评论
 
-每篇博客底部都有自己的评论区。同一 `slug` 的中英文版本共享评论。访客只需填写正文，也可以自选昵称。评论数据保存在项目的 `.waline/waline.sqlite`，通常重启服务后仍在。
+每个内容详情页（论文、报告、教学、项目、博客）底部，以及 CV 页面底部，都有评论区。同一 `slug` 的中英文版本共享评论。访客只需填写正文，也可以自选昵称。评论数据保存在项目的 `.waline/waline.sqlite`，通常重启服务后仍在。
 
-本地评论服务需要 Node.js 26。第一次在这台电脑上配置时，在项目根目录运行 `npm ci --prefix scripts/local-comments`。之后在两个终端分别运行 `npm run dev -- --base /` 和 `npm run comments:dev`，再打开[博客预览](http://127.0.0.1:4321/posts/)。
+评论路径：博客为 `/posts/<slug>`，其他内容为 `/<collection>/<slug>`，CV 为 `/cv`。
 
-正式发布时，用公开的 HTTPS 地址部署 [Waline 评论服务](https://waline.js.org/en/guide/deploy/)，并在构建 Astro 时设置 `PUBLIC_WALINE_SERVER_URL`。GitHub Pages 继续托管 Astro 页面，Waline 单独保存评论。`.waline` 是本地数据目录，无需提交到 Git。
+本地评论服务需要 Node.js 26。第一次在这台电脑上配置时，在项目根目录运行 `npm ci --prefix scripts/local-comments`。之后在两个终端分别运行 `npm run dev -- --base /` 和 `npm run comments:dev`，再打开[首页预览](http://127.0.0.1:4321/)。
+
+正式发布时，用公开的 HTTPS 地址部署 [Waline 评论服务](https://waline.js.org/en/guide/deploy/)，并在仓库 **Settings → Secrets and variables → Actions → Variables** 添加 `PUBLIC_WALINE_SERVER_URL`（部署工作流会自动传给 Astro 构建）。GitHub Pages 继续托管 Astro 页面，Waline 单独保存评论。`.waline` 是本地数据目录，无需提交到 Git。
 
 本地首次启动使用 Waline 官方的[空白 SQLite 数据库模板](https://github.com/walinejs/waline/blob/main/assets/waline.sqlite)。
 
@@ -46,7 +48,7 @@
 
 1. 在 Google Cloud 启用 Google Analytics Data API，为读取服务创建服务账号，并在 GA4 媒体资源 `437463510` 的访问权限管理中授予它 **Viewer** 权限。[Google 指南](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
 2. 解压 [GeoNames cities500](https://download.geonames.org/export/dump/cities500.zip)。运行 `npm ci --prefix scripts/visitor-map`，再运行 `GEONAMES_CITIES_FILE=/路径/cities500.txt GOOGLE_APPLICATION_CREDENTIALS=/路径/服务账号凭据.json npm start --prefix scripts/visitor-map`。凭据保存在项目目录之外。本地 Astro 预览读取 `http://127.0.0.1:4323/visitors`。如媒体资源共用多个站点，设置 `GA4_STREAM_ID` 为旧站数据流的数字 ID。
-3. 正式发布时，将读取服务部署为 HTTPS，并在 Astro 构建环境设置 `PUBLIC_VISITOR_MAP_URL` 为服务的 `/visitors` 地址，设置 `PUBLIC_GA4_ID=G-NXWEYZXBF3` 以继续收集新站访问。服务账号凭据只放在后台。生产构建未配置地图服务地址时会隐藏地图。
+3. 正式发布时，将读取服务部署为 HTTPS，并在仓库 **Settings → Secrets and variables → Actions → Variables** 添加 `PUBLIC_VISITOR_MAP_URL`（服务的 `/visitors` 地址）和 `PUBLIC_GA4_ID=G-NXWEYZXBF3`；部署工作流会自动传给 Astro 构建。服务账号凭据只放在后台。生产构建未配置地图服务地址时会隐藏地图。
 
 [![Astro](https://img.shields.io/badge/ASTRO-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind](https://img.shields.io/badge/TAILWIND-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)

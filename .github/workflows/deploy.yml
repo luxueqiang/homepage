@@ -5,7 +5,7 @@ on:
     branches: [ main ]
   workflow_dispatch:
   schedule:
-    - cron: '17 2 * * *'
+    - cron: '17 2 * * 1'
 
 permissions:
   contents: read
@@ -29,6 +29,11 @@ jobs:
         uses: withastro/action@v3
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          # Public Waline server used by the anonymous comment sections.
+          PUBLIC_WALINE_SERVER_URL: ${{ vars.PUBLIC_WALINE_SERVER_URL || secrets.PUBLIC_WALINE_SERVER_URL }}
+          # Public visitor-map service and GA4 measurement ID.
+          PUBLIC_VISITOR_MAP_URL: ${{ vars.PUBLIC_VISITOR_MAP_URL || secrets.PUBLIC_VISITOR_MAP_URL }}
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID || secrets.PUBLIC_GA4_ID }}
         with:
           node-version: 22
 

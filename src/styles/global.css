@@ -36,7 +36,14 @@ html.dark {
     --waline-color: var(--foreground);
     --waline-bgcolor: var(--background);
     --waline-bgcolor-light: var(--surface);
+    --waline-bg-color: var(--background);
+    --waline-bg-color-light: var(--surface);
     --waline-border-color: var(--border);
+}
+
+/* The section already has its own "Comments" heading. */
+.blog-comments .wl-meta-head {
+    display: none;
 }
 
 html {

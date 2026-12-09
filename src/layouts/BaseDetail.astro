@@ -6,6 +6,7 @@ import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
 import CitationCount from "../components/ui/CitationCount.astro";
 import CardByline from "../components/ui/CardByline.astro";
+import PostComments from "../components/content/PostComments.astro";
 import { getDetailItem } from "../utils/adapters";
 import { languageFor, languageUrl } from "../utils/language";
 import { SITE } from "../config";
@@ -68,6 +69,7 @@ const ogImage = entry.data.image || SITE.ogImage;
         </div>
 
         <slot name="share" />
+        <PostComments path={collection === "posts" ? `/posts/${id}` : `/${collection}/${id}`} />
         <slot name="footer" />
     </article>
 </BaseLayout>

@@ -2,10 +2,10 @@
 import { languageFor } from "../../utils/language";
 
 interface Props {
-    postId: string;
+    path: string;
 }
 
-const { postId } = Astro.props;
+const { path } = Astro.props;
 const chinese = languageFor(Astro.url.pathname) === "zh";
 const localServer = import.meta.env.DEV ? "http://127.0.0.1:8360" : "";
 const serverUrl = import.meta.env.PUBLIC_WALINE_SERVER_URL?.trim() || localServer;
@@ -13,9 +13,9 @@ const serverUrl = import.meta.env.PUBLIC_WALINE_SERVER_URL?.trim() || localServe
 
 {serverUrl && (
     <section class="blog-comments container-narrow mt-16 border-t border-border pt-8" aria-labelledby="comments-title">
-        <h2 id="comments-title">{chinese ? "文章评论" : "Comments"}</h2>
+        <h2 id="comments-title">{chinese ? "评论" : "Comments"}</h2>
         <p class="text-text-muted mt-2 mb-5">{chinese ? "无需登录。昵称可留空，留言会公开显示。" : "No sign-in is required. A nickname is optional, and comments are public."}</p>
-        <div data-waline-url={serverUrl} data-waline-path={`/posts/${postId}`} data-waline-lang={chinese ? "zh-CN" : "en"}></div>
+        <div data-waline-url={serverUrl} data-waline-path={path} data-waline-lang={chinese ? "zh-CN" : "en"}></div>
         <noscript>{chinese ? "请启用 JavaScript 以查看和提交评论。" : "Enable JavaScript to view and submit comments."}</noscript>
     </section>
 )}
