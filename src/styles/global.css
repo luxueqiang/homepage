@@ -153,10 +153,6 @@ li {
     margin-bottom: 0.5rem;
 }
 
-ul li::marker {
-    color: var(--accent);
-}
-
 a:hover,
 .link:hover {
     color: var(--accent);
@@ -685,12 +681,11 @@ a:hover,
     margin-bottom: 0.5rem;
 }
 
-.prose ul li::marker {
-    color: var(--accent);
+.prose ul > li::marker {
     font-weight: 800;
 }
 
-.prose ol li::marker {
+.prose ol > li::marker {
     color: var(--accent);
     font-weight: 800;
 }
