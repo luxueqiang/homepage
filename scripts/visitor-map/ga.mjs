@@ -25,7 +25,6 @@ export function createVisitorReports({
     geoNamesPath,
     propertyId = process.env.GA4_PROPERTY_ID || DEFAULT_PROPERTY_ID,
     streamId = process.env.GA4_STREAM_ID,
-    credentials,
 } = {}) {
     if (!geoNamesPath) {
         throw new Error("Set GEONAMES_CITIES_FILE to the path of the extracted GeoNames cities500.txt.");
@@ -34,7 +33,6 @@ export function createVisitorReports({
     const cities = loadCities(geoNamesPath);
     const auth = new GoogleAuth({
         scopes: ["https://www.googleapis.com/auth/analytics.readonly"],
-        ...(credentials ? { credentials } : {}),
     });
 
     function cachedReport(method, options, lifetime) {

@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 const output = new URL("../../public/visitor-data.json", import.meta.url);
 const source = process.env.VISITOR_MAP_SOURCE;
 const geoNamesPath = process.env.GEONAMES_CITIES_FILE;
-const serviceAccountJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
 
 async function fromVisitorService() {
     const response = await fetch(source || "http://127.0.0.1:4323/visitors", { signal: AbortSignal.timeout(8000) });
@@ -14,8 +13,7 @@ async function fromVisitorService() {
 
 async function fromGoogleAnalytics() {
     const { createVisitorReports } = await import("./ga.mjs");
-    const credentials = serviceAccountJson ? JSON.parse(serviceAccountJson) : undefined;
-    const reports = createVisitorReports({ geoNamesPath, credentials });
+    const reports = createVisitorReports({ geoNamesPath });
     const [live, past] = await Promise.allSettled([reports.realtime(), reports.history()]);
     if (live.status === "rejected" && past.status === "rejected") {
         throw live.reason instanceof Error ? live.reason : new Error(String(live.reason));
@@ -33,7 +31,7 @@ function hasSameData(previous, next) {
 }
 
 const useGoogleAnalytics = !source && Boolean(
-    geoNamesPath && (serviceAccountJson || process.env.GOOGLE_APPLICATION_CREDENTIALS),
+    geoNamesPath && process.env.GOOGLE_APPLICATION_CREDENTIALS,
 );
 
 try {
