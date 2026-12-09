@@ -44,11 +44,11 @@
 
 ## 访客地图
 
-中英文主页的地图从同一个只读服务获取最近 30 分钟和历史访客城市。页面打开时立即查询，停留时每分钟刷新。城市中心坐标来自 [GeoNames](https://www.geonames.org/export/)，找不到坐标的城市仍会显示在列表里。地图底图来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)。
+中英文主页的地图显示最近 30 分钟和历史访客城市。本地预览读取本机 `http://127.0.0.1:4323/visitors` 的实时服务；线上没有公开服务时，读取提交在仓库里的快照 `public/visitor-data.json`，并在页面下方显示数据更新时间。城市中心坐标来自 [GeoNames](https://www.geonames.org/export/)，找不到坐标的城市仍会显示在列表里。地图底图来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)。
 
 1. 在 Google Cloud 启用 Google Analytics Data API，为读取服务创建服务账号，并在 GA4 媒体资源 `437463510` 的访问权限管理中授予它 **Viewer** 权限。[Google 指南](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
 2. 解压 [GeoNames cities500](https://download.geonames.org/export/dump/cities500.zip)。运行 `npm ci --prefix scripts/visitor-map`，再运行 `GEONAMES_CITIES_FILE=/路径/cities500.txt GOOGLE_APPLICATION_CREDENTIALS=/路径/服务账号凭据.json npm start --prefix scripts/visitor-map`。凭据保存在项目目录之外。本地 Astro 预览读取 `http://127.0.0.1:4323/visitors`。如媒体资源共用多个站点，设置 `GA4_STREAM_ID` 为旧站数据流的数字 ID。
-3. 正式发布时，将读取服务部署为 HTTPS，并在仓库 **Settings → Secrets and variables → Actions → Variables** 添加 `PUBLIC_VISITOR_MAP_URL`（服务的 `/visitors` 地址）和 `PUBLIC_GA4_ID=G-NXWEYZXBF3`；部署工作流会自动传给 Astro 构建。服务账号凭据只放在后台。生产构建未配置地图服务地址时会隐藏地图。
+3. 线上统计与刷新快照：在仓库 **Settings → Secrets and variables → Actions → Variables** 添加 `PUBLIC_GA4_ID=G-NXWEYZXBF3`，否则新站不会记录新访问，快照也不会有新数据。刷新快照时保持本地服务运行，执行 `npm run visitor-map:snapshot`，然后提交并推送 `public/visitor-data.json`；线上会显示“快照更新于 …”。如果以后把读取服务部署为 HTTPS，再添加 `PUBLIC_VISITOR_MAP_URL`（服务的 `/visitors` 地址），线上会优先使用实时服务而不是快照。服务账号凭据只放在后台。
 
 [![Astro](https://img.shields.io/badge/ASTRO-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind](https://img.shields.io/badge/TAILWIND-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)

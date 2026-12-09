@@ -3,8 +3,9 @@ import type { Language } from "../../utils/language";
 
 const { language } = Astro.props as { language: Language };
 const chinese = language === "zh";
-const endpoint = import.meta.env.PUBLIC_VISITOR_MAP_URL ||
+const liveEndpoint = import.meta.env.PUBLIC_VISITOR_MAP_URL?.trim() ||
     (import.meta.env.DEV ? "http://127.0.0.1:4323/visitors" : "");
+const endpoint = liveEndpoint || import.meta.env.BASE_URL + "visitor-data.json";
 const land = import.meta.env.BASE_URL.replace(/\/$/, "") + "/visitor-map-land.svg";
 ---
 
@@ -14,6 +15,7 @@ const land = import.meta.env.BASE_URL.replace(/\/$/, "") + "/visitor-map-land.sv
         data-visitor-map={endpoint}
         data-unavailable={chinese ? "访客数据暂不可用" : "Visitor data temporarily unavailable"}
         data-empty={chinese ? "暂无城市数据" : "No city data yet"}
+        data-updated={chinese ? "快照更新于" : "Snapshot updated"}
         data-labels={chinese ? "最近 30 分钟活跃访客,历史活跃访客" : "Active in the last 30 minutes,Historical active users"}
     >
         <figcaption class="mb-2 text-sm font-semibold">{chinese ? "访客地图" : "Visitor History Map"}</figcaption>
@@ -54,10 +56,15 @@ const land = import.meta.env.BASE_URL.replace(/\/$/, "") + "/visitor-map-land.sv
             try {
                 const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
                 if (!response.ok) throw new Error("Visitor data unavailable");
-                const { realtime, history } = await response.json() as {
+                const { realtime, history, generatedAt } = await response.json() as {
                     realtime: VisitorCity[] | null;
                     history: VisitorCity[] | null;
+                    generatedAt?: string;
                 };
+                const generated = generatedAt ? new Date(generatedAt) : null;
+                const updated = generated && !Number.isNaN(generated.getTime())
+                    ? generated.toLocaleString(document.documentElement.lang || "en", { dateStyle: "medium", timeStyle: "short" })
+                    : "";
                 const cityRows = new Map<string, { city: VisitorCity; live?: number; past?: number }>();
                 for (const [rows, period] of [[history, "past"], [realtime, "live"]] as const) {
                     for (const city of rows ?? []) {
@@ -92,7 +99,11 @@ const land = import.meta.env.BASE_URL.replace(/\/$/, "") + "/visitor-map-land.sv
                     markers.append(point);
                 }
                 details.hidden = !cityRows.size;
-                status.textContent = !cityRows.size ? map.dataset.empty! : realtime === null ? map.dataset.unavailable! : liveLabel;
+                status.textContent = !cityRows.size
+                    ? map.dataset.empty!
+                    : updated
+                        ? `${map.dataset.updated!} ${updated}`
+                        : realtime === null ? map.dataset.unavailable! : liveLabel;
             } catch {
                 status.textContent = map.dataset.unavailable!;
             }

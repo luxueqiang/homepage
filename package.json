@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "comments:dev": "npm --prefix scripts/local-comments start"
+    "comments:dev": "npm --prefix scripts/local-comments start",
+    "visitor-map:snapshot": "node scripts/visitor-map/snapshot.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
