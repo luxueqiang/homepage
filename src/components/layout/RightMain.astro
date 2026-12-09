@@ -1,10 +1,11 @@
 ---
 import Navbar from "./Navbar.astro";
 import Footer from "./Footer.astro";
+const { alternateUrl } = Astro.props;
 ---
 
 <div class="main-content">
-    <Navbar />
+    <Navbar alternateUrl={alternateUrl} />
     <div class="main-body animate-in">
         <slot />
     </div>

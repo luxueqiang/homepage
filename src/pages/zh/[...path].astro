@@ -1,0 +1,100 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import AboutPage from "../index.astro";
+import CvPage from "../cv/index.astro";
+import BaseDetail from "../../layouts/BaseDetail.astro";
+import BaseListing from "../../layouts/BaseListing.astro";
+import PostDetail from "../../components/content/PostDetail.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Tag from "../../components/ui/Tag.astro";
+import { SITE, PAGES } from "../../config";
+import { PAGES_ZH } from "../../config/pages-zh";
+import { contentSections, activeContentSections, languageUrl } from "../../utils/language";
+
+export const getStaticPaths = (async () => {
+    const categories = await Promise.all(activeContentSections("zh").map(async section => ({
+        section,
+        config: PAGES_ZH[section === "posts" ? "blog" : section],
+        entries: await getCollection(`${section}Zh`),
+    })));
+    const active = categories;
+    const entriesByTag = new Map<string, { section: typeof contentSections[number]; entry: typeof categories[number]["entries"][number] }[]>();
+
+    const routes = [
+        { params: { path: undefined }, props: { kind: "about" as const } },
+        ...(PAGES.cv.isActive ? [{ params: { path: "cv" }, props: { kind: "cv" as const } }] : []),
+        ...active.flatMap(({ section, config, entries }) => {
+            for (const entry of entries) {
+                for (const name of new Set((entry.data.tags ?? []).map(tag => tag.trim().toLowerCase()).filter(Boolean))) {
+                    const tagEntries = entriesByTag.get(name) ?? [];
+                    tagEntries.push({ section, entry });
+                    entriesByTag.set(name, tagEntries);
+                }
+            }
+
+            const sorted = [...entries].sort((a, b) =>
+                new Date("date" in b.data && b.data.date ? b.data.date : 0).getTime() -
+                new Date("date" in a.data && a.data.date ? a.data.date : 0).getTime());
+            const pageCount = section === "posts" ? Math.max(1, Math.ceil(sorted.length / SITE.postPerPage)) : 1;
+            const list = Array.from({ length: pageCount }, (_, index) => ({
+                params: { path: index ? `${section}/${index + 1}` : section },
+                props: {
+                    kind: "list" as const, section, config, entries: section === "posts"
+                        ? sorted.slice(index * SITE.postPerPage, (index + 1) * SITE.postPerPage)
+                        : sorted,
+                    page: section === "posts" ? {
+                        data: sorted.slice(index * SITE.postPerPage, (index + 1) * SITE.postPerPage),
+                        currentPage: index + 1,
+                        lastPage: pageCount,
+                        url: {
+                            prev: index > 0 ? languageUrl(index === 1 ? "/posts/" : `/posts/${index}/`, "zh") : undefined,
+                            next: index + 1 < pageCount ? languageUrl(`/posts/${index + 2}/`, "zh") : undefined,
+                        },
+                    } : undefined,
+                },
+            }));
+            const details = sorted.map((entry, index) => ({
+                params: { path: `${section}/${entry.id}` },
+                props: { kind: "detail" as const, section, entry, previous: sorted[index - 1], next: sorted[index + 1] },
+            }));
+            return [...list, ...details];
+        }),
+    ];
+
+    const tags = [...entriesByTag].map(([name, matches]) => ({ name, count: matches.length }));
+    return [
+        ...routes,
+        { params: { path: "tags" }, props: { kind: "tags" as const, tags } },
+        ...[...entriesByTag].map(([name, matches]) => ({
+            params: { path: `tags/${name}` },
+            props: { kind: "tag" as const, name, matches },
+        })),
+    ];
+}) satisfies GetStaticPaths;
+
+const page = Astro.props;
+---
+
+{page.kind === "about" && <AboutPage />}
+{page.kind === "cv" && <CvPage />}
+{page.kind === "list" && <BaseListing collection={page.section} title={page.config.title} subtitle={page.config.subtitle} entries={page.entries} page={page.page} />}
+{page.kind === "detail" && (page.section === "posts"
+    ? <PostDetail post={page.entry} prevPost={page.previous} nextPost={page.next} />
+    : <BaseDetail collection={page.section} id={page.entry.id} />)}
+{page.kind === "tags" && (
+    <BaseLayout title="标签">
+        <h1 class="page-title">标签</h1>
+        <div class="flex flex-wrap gap-3 mt-8">
+            {page.tags.map(tag => <Tag name={tag.name} count={tag.count} />)}
+        </div>
+    </BaseLayout>
+)}
+{page.kind === "tag" && (
+    <BaseLayout title={`#${page.name}`}>
+        <h1 class="page-title">#{page.name}</h1>
+        <ul class="item-list mt-8">
+            {page.matches.map(({ section, entry }) => <li><a class="link" href={languageUrl(`/${section}/${entry.id}`, "zh")}>{entry.data.title}</a></li>)}
+        </ul>
+    </BaseLayout>
+)}

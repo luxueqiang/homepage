@@ -10,7 +10,7 @@
 
 ## Architecture
 - **Barrel files:** `src/config/index.ts`, `src/types/index.ts`
-- **Content:** `src/content/` - Add `.md` files to subdirectories (posts/, publications/, projects/, talks/, teaching/)
+- **Content:** `content_ENG/` - Numbered subdirectories follow the main navigation order. Edit `0-about/About Me.md` and `6-cv/Curriculum Vitae.md`, or add `.md` files in the relevant listing folder. Listing-page settings are in each folder's `page.json`.
 - **Config:** `src/config/` - site.ts (SITE, THEME_CONFIG, SETTINGS, ANALYTICS), pages.ts (PAGES), navigation.ts (NAV_LINKS), social.ts (SOCIALS), themes.ts
 - **Types:** `src/types/` - content.ts (Bio, CVItem, etc.), display.ts (ListingItem, DetailItem), config.ts, themes.ts
 - **Styles:** `src/styles/global.css` - Theme colors, base styles

@@ -1,25 +1,28 @@
 ---
 import { getEntry, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { languageFor } from "../utils/language";
 import { PAGES } from "../config";
 
 // Load bio content
-const bioEntry = await getEntry("bio", "bio");
+const bioEntry = await getEntry(languageFor(Astro.url.pathname) === "zh" ? "bioZh" : "bio", "about-me");
 const { Content: BioContent } = bioEntry
 	? await render(bioEntry)
 	: { Content: null };
+const title = bioEntry?.data.pageTitle ?? PAGES.home.title;
+const subtitle = bioEntry?.data.pageSubtitle ?? PAGES.home.subtitle;
 ---
 
-<BaseLayout title={PAGES.home.title}>
+<BaseLayout title={title}>
 	<div class="container-narrow">
 		{
-			(PAGES.home.title || PAGES.home.subtitle) && (
+			(title || subtitle) && (
 				<header class="page-header">
-					{PAGES.home.title && (
-						<h1 class="page-title">{PAGES.home.title}</h1>
+					{title && (
+						<h1 class="page-title">{title}</h1>
 					)}
-					{PAGES.home.subtitle && (
-						<p class="page-subtitle">{PAGES.home.subtitle}</p>
+					{subtitle && (
+						<p class="page-subtitle">{subtitle}</p>
 					)}
 				</header>
 			)

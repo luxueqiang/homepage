@@ -1,6 +1,10 @@
 ---
+import { languageFor } from "../../utils/language";
+import type { ListingItem } from "../../types";
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
+import CitationCount from "./CitationCount.astro";
+import CardByline from "./CardByline.astro";
 
 interface Props {
     title: string;
@@ -8,12 +12,16 @@ interface Props {
     description?: string;
     date?: string;
     authors?: string;
+    correspondingAuthor?: string;
+    isJournal?: boolean;
     extraInput?: string;
     tags?: string[];
     externalUrl?: string;
+    doi?: string;
+    googleScholar?: ListingItem["googleScholar"];
 }
 
-const { title, href, description, date, authors, extraInput, tags, externalUrl } = Astro.props;
+const { title, href, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, doi, googleScholar } = Astro.props;
 ---
 
 <article class="card">
@@ -21,24 +29,14 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl }
         <a href={href} class="card-title">{title}</a>
 
         <div class="card-meta">
-            {date && (
-                <span class="flex items-center gap-1">
-                    <Icon name="Calendar" size={24} />
-                    <span>{date}</span>
-                </span>
-            )}
-            {authors && (
-                <span class="flex items-center gap-1">
-                    <Icon name="User" size={24} />
-                    <span>{authors}</span>
-                </span>
-            )}
+            <CardByline {date} {authors} {correspondingAuthor} />
             {extraInput && (
-                <span class="flex items-center gap-1">
-                    <Icon name="Institution" size={24} />
+                <span class:list={[{ "text-blue-700 dark:text-blue-400": isJournal }]}>
+                    <Icon name="Institution" size="1em" class="card-meta-icon" />
                     <span>{extraInput}</span>
                 </span>
             )}
+            {doi && <CitationCount doi={doi} {googleScholar} />}
         </div>
 
         {
@@ -58,7 +56,7 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl }
         externalUrl && (
             <div class="flex-shrink-0">
                 <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link">
-                    View
+                    {languageFor(Astro.url.pathname) === "zh" ? "查看" : "View"}
                 </a>
             </div>
         )

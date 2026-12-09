@@ -1,0 +1,11 @@
+{
+  "name": "visitor-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.4.0"
+  }
+}

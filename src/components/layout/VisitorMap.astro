@@ -1,0 +1,118 @@
+---
+import type { Language } from "../../utils/language";
+
+const { language } = Astro.props as { language: Language };
+const chinese = language === "zh";
+const endpoint = import.meta.env.PUBLIC_VISITOR_MAP_URL ||
+    (import.meta.env.DEV ? "http://127.0.0.1:4323/visitors" : "");
+const land = import.meta.env.BASE_URL.replace(/\/$/, "") + "/visitor-map-land.svg";
+---
+
+{endpoint && (
+    <figure
+        class="mt-6 w-full"
+        data-visitor-map={endpoint}
+        data-unavailable={chinese ? "访客数据暂不可用" : "Visitor data temporarily unavailable"}
+        data-empty={chinese ? "暂无城市数据" : "No city data yet"}
+        data-labels={chinese ? "最近 30 分钟活跃访客,历史活跃访客" : "Active in the last 30 minutes,Historical active users"}
+    >
+        <figcaption class="mb-2 text-sm font-semibold">{chinese ? "访客地图" : "Visitor History Map"}</figcaption>
+        <div class="relative">
+            <svg class="w-full rounded-md border border-border" viewBox="0 0 360 180" aria-hidden="true">
+                <image href={land} width="360" height="180" />
+                <g data-visitor-markers></g>
+            </svg>
+            <small lang="en" class="absolute bottom-1 left-1 rounded-sm bg-background/90 px-1 text-[10px] italic text-gray-700 dark:text-gray-300">Data source: Google Analytics</small>
+        </div>
+        <small class="mt-0.5 block px-1 text-[10px] italic text-gray-700 dark:text-gray-300" data-visitor-status role="status"></small>
+        <details class="mt-1 text-xs" data-visitor-details hidden>
+            <summary>{chinese ? "查看访客城市" : "View visitor cities"}</summary>
+            <ul class="mt-1 max-h-40 overflow-auto" data-visitor-cities></ul>
+        </details>
+    </figure>
+)}
+
+<script>
+    type VisitorCity = {
+        name: string;
+        country: string;
+        count: number;
+        latitude?: number;
+        longitude?: number;
+    };
+
+    function createRefresh(map: HTMLElement) {
+        const endpoint = map.dataset.visitorMap!;
+        const markers = map.querySelector("[data-visitor-markers]")!;
+        const status = map.querySelector("[data-visitor-status]")!;
+        const details = map.querySelector<HTMLDetailsElement>("[data-visitor-details]")!;
+        const list = map.querySelector("[data-visitor-cities]")!;
+        const [liveLabel, historyLabel] = map.dataset.labels!.split(",");
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        async function update() {
+            try {
+                const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
+                if (!response.ok) throw new Error("Visitor data unavailable");
+                const { realtime, history } = await response.json() as {
+                    realtime: VisitorCity[] | null;
+                    history: VisitorCity[] | null;
+                };
+                const cityRows = new Map<string, { city: VisitorCity; live?: number; past?: number }>();
+                for (const [rows, period] of [[history, "past"], [realtime, "live"]] as const) {
+                    for (const city of rows ?? []) {
+                        const key = city.country + ":" + city.name;
+                        const row = cityRows.get(key) ?? { city };
+                        row[period] = city.count;
+                        cityRows.set(key, row);
+                    }
+                }
+                markers.replaceChildren();
+                list.replaceChildren();
+                const sorted = [...cityRows.values()].sort((a, b) => Number(Boolean(a.live)) - Number(Boolean(b.live)));
+                for (const { city, live, past } of sorted) {
+                    const label = [
+                        city.name + " (" + city.country + ")",
+                        live === undefined ? "" : liveLabel + ": " + live,
+                        past === undefined ? "" : historyLabel + ": " + past,
+                    ].filter(Boolean).join(" · ");
+                    const item = document.createElement("li");
+                    item.textContent = label;
+                    list.prepend(item);
+                    if (city.longitude === undefined || city.latitude === undefined) continue;
+                    const point = document.createElementNS(svgNS, "circle");
+                    point.setAttribute("cx", String(city.longitude + 180));
+                    point.setAttribute("cy", String(90 - city.latitude));
+                    point.setAttribute("r", live ? "4" : "2.5");
+                    point.setAttribute("fill", live ? "var(--accent)" : "var(--foreground)");
+                    if (!live) point.setAttribute("opacity", ".65");
+                    const title = document.createElementNS(svgNS, "title");
+                    title.textContent = label;
+                    point.append(title);
+                    markers.append(point);
+                }
+                details.hidden = !cityRows.size;
+                status.textContent = !cityRows.size ? map.dataset.empty! : realtime === null ? map.dataset.unavailable! : liveLabel;
+            } catch {
+                status.textContent = map.dataset.unavailable!;
+            }
+        }
+
+        return update;
+    }
+
+    let currentMap: HTMLElement | null = null;
+    let refresh: ReturnType<typeof createRefresh> | undefined;
+
+    function mountMap() {
+        const map = document.querySelector<HTMLElement>("[data-visitor-map]");
+        if (map === currentMap) return;
+        currentMap = map;
+        refresh = map ? createRefresh(map) : undefined;
+        void refresh?.();
+    }
+
+    mountMap();
+    document.addEventListener("astro:page-load", mountMap);
+    window.setInterval(() => { if (!document.hidden) void refresh?.(); }, 60_000);
+</script>

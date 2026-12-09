@@ -1,0 +1,29 @@
+---
+import AuthorNames from "./AuthorNames.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+    date?: string;
+    authors?: string;
+    correspondingAuthor?: string;
+}
+
+const { date, authors, correspondingAuthor } = Astro.props;
+---
+
+{(date || authors) && (
+    <span class="card-byline">
+        {date && (
+            <span class="whitespace-nowrap">
+                <Icon name="Calendar" size="1em" class="card-meta-icon" />
+                <span>{date}</span>
+            </span>
+        )}
+        {authors && (
+            <span>
+                <Icon name="User" size="1em" class="card-meta-icon" />
+                <AuthorNames {authors} {correspondingAuthor} />
+            </span>
+        )}
+    </span>
+)}

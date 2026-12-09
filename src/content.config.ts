@@ -2,22 +2,28 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'zod';
 
-const publications = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/publications" }),
+const publications = {
     schema: z.object({
         title: z.string(),
+        publication_type: z.enum(["journal", "conference"]).default("journal"),
         author: z.string().optional(),
+        corresponding_author: z.string().optional(),
         date: z.string().optional(),
         journal: z.string().optional(),
+        doi: z.string().optional(),
+        google_scholar: z.object({
+            id: z.string().regex(/^[\w-]+:[\w-]+$/),
+            count: z.number().int().nonnegative().optional(),
+            checked_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+        }).optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
     }),
-});
+};
 
-const talks = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
+const talks = {
     schema: z.object({
         title: z.string(),
         date: z.string().optional(),
@@ -27,10 +33,9 @@ const talks = defineCollection({
         tags: z.array(z.string()).optional(),
         image: z.string().optional(),
     }),
-});
+};
 
-const posts = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+const posts = {
     schema: z.object({
         title: z.string(),
         date: z.string().optional(),
@@ -40,10 +45,9 @@ const posts = defineCollection({
         external_url: z.string().optional(),
         image: z.string().optional(),
     }),
-});
+};
 
-const teaching = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/teaching" }),
+const teaching = {
     schema: z.object({
         title: z.string(),
         institution: z.string().optional(),
@@ -51,20 +55,21 @@ const teaching = defineCollection({
         tags: z.array(z.string()).optional(),
         external_url: z.string().url().optional(),
     }),
-});
+};
 
-const bio = defineCollection({
-    loader: glob({ pattern: "bio.md", base: "./src/content" }),
+const bio = {
     schema: z.object({
+        pageTitle: z.string().optional(),
+        pageSubtitle: z.string().optional(),
         name: z.string(),
         avatar: z.string(),
         shortBio: z.string().optional(),
         institution: z.string().optional(),
+        location: z.string().optional(),
     }),
-});
+};
 
-const projects = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+const projects = {
     schema: z.object({
         title: z.string(),
         description: z.string().optional(),
@@ -72,13 +77,12 @@ const projects = defineCollection({
         external_url: z.string().optional(),
         image: z.string().optional(),
     }),
-});
+};
 
-const cv = defineCollection({
-    loader: glob({ pattern: "cv.md", base: "./src/content" }),
+const cv = {
     schema: z.object({
-        name: z.string(),
-        title: z.string(),
+        pageTitle: z.string().optional(),
+        pageSubtitle: z.string().optional(),
         experience: z.array(z.object({
             role: z.string(),
             institution: z.string(),
@@ -93,14 +97,25 @@ const cv = defineCollection({
             description: z.string().optional(),
         })).optional(),
     }),
-});
+};
+
+function fromFolder(folder: string, pattern = "**/*.md") {
+    return glob({ pattern, base: folder });
+}
 
 export const collections = {
-    'publications': publications,
-    'talks': talks,
-    'posts': posts,
-    'bio': bio,
-    'projects': projects,
-    'cv': cv,
-    'teaching': teaching,
+    publications: defineCollection({ ...publications, loader: fromFolder("./content_ENG/1-publications") }),
+    publicationsZh: defineCollection({ ...publications, loader: fromFolder("./content_CN/1-publications") }),
+    talks: defineCollection({ ...talks, loader: fromFolder("./content_ENG/2-talks") }),
+    talksZh: defineCollection({ ...talks, loader: fromFolder("./content_CN/2-talks") }),
+    posts: defineCollection({ ...posts, loader: fromFolder("./content_ENG/5-blog") }),
+    postsZh: defineCollection({ ...posts, loader: fromFolder("./content_CN/5-blog") }),
+    teaching: defineCollection({ ...teaching, loader: fromFolder("./content_ENG/3-teaching") }),
+    teachingZh: defineCollection({ ...teaching, loader: fromFolder("./content_CN/3-teaching") }),
+    bio: defineCollection({ ...bio, loader: fromFolder("./content_ENG/0-about") }),
+    bioZh: defineCollection({ ...bio, loader: fromFolder("./content_CN/0-about") }),
+    projects: defineCollection({ ...projects, loader: fromFolder("./content_ENG/4-projects") }),
+    projectsZh: defineCollection({ ...projects, loader: fromFolder("./content_CN/4-projects") }),
+    cv: defineCollection({ ...cv, loader: fromFolder("./content_ENG/6-cv") }),
+    cvZh: defineCollection({ ...cv, loader: fromFolder("./content_CN/6-cv") }),
 };

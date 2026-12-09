@@ -1,0 +1,85 @@
+---
+import { languageFor } from "../../utils/language";
+import { getGoogleScholarCount } from "../../utils/google-scholar";
+import type { ListingItem } from "../../types";
+import Icon from "./Icon.astro";
+
+interface Props {
+    doi: string;
+    googleScholar?: ListingItem["googleScholar"];
+}
+
+const { doi, googleScholar } = Astro.props;
+const language = languageFor(Astro.url.pathname);
+const scholarCount = googleScholar && await getGoogleScholarCount(googleScholar);
+const hasScholarCount = scholarCount !== undefined;
+---
+
+<span hidden={!hasScholarCount} class="text-blue-700 dark:text-blue-400" data-citation-doi={doi.trim().toLowerCase()} data-citation-language={language}>
+    <Icon name="CitationBars" size="1em" class="card-meta-icon" />
+    {language === "zh" ? "被引" : "Cited by"}
+    <span hidden class="whitespace-nowrap" data-crossref-citation>
+        <span data-citation-count></span> (Crossref){hasScholarCount && " · "}
+    </span>
+    {hasScholarCount && (
+        <span class="whitespace-nowrap">
+            <span data-scholar-count>{scholarCount?.toLocaleString(language)}</span> (Google Scholar)
+        </span>
+    )}
+</span>
+
+<script>
+    const counts = new Map<string, Promise<number>>();
+    let crossrefQueue: Promise<unknown> = Promise.resolve();
+
+    async function fetchCounts(dois: string[]) {
+        const query = new URLSearchParams({
+            filter: dois.map((doi) => "doi:" + doi).join(","),
+            select: "DOI,is-referenced-by-count",
+            rows: String(dois.length),
+        });
+        const response = await fetch("https://api.crossref.org/works?" + query, {
+            signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) throw new Error("Citation data unavailable");
+        const { message } = await response.json();
+        const results = new Map<string, number>();
+        for (const item of message.items) {
+            const count = item["is-referenced-by-count"];
+            if (typeof item.DOI === "string" && Number.isSafeInteger(count) && count >= 0) {
+                results.set(item.DOI.toLowerCase(), count);
+            }
+        }
+        return results;
+    }
+
+    function showCitationCounts() {
+        const badges = [...document.querySelectorAll<HTMLElement>("[data-citation-doi]")];
+        const pending = [...new Set(badges.map((badge) => badge.dataset.citationDoi!))]
+            .filter((doi) => doi && !counts.has(doi));
+        for (let offset = 0; offset < pending.length; offset += 20) {
+            const batch = pending.slice(offset, offset + 20);
+            const request = crossrefQueue.then(() => fetchCounts(batch));
+            crossrefQueue = request.catch(() => undefined);
+            for (const doi of batch) {
+                const count = request.then((results) => {
+                    const value = results.get(doi);
+                    if (value === undefined) throw new Error("Citation count unavailable for " + doi);
+                    return value;
+                });
+                counts.set(doi, count);
+                count.catch(() => counts.delete(doi));
+            }
+        }
+        for (const badge of badges) {
+            void counts.get(badge.dataset.citationDoi!)?.then((value) => {
+                badge.querySelector("[data-citation-count]")!.textContent = value.toLocaleString(badge.dataset.citationLanguage);
+                badge.querySelector<HTMLElement>("[data-crossref-citation]")!.hidden = false;
+                badge.hidden = false;
+            }).catch(() => { /* Leave the count hidden until it can be fetched. */ });
+        }
+    }
+
+    showCitationCounts();
+    document.addEventListener("astro:page-load", showCitationCounts);
+</script>

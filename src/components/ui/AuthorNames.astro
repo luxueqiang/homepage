@@ -1,0 +1,31 @@
+---
+import { SITE } from "../../config";
+import { languageFor } from "../../utils/language";
+import Icon from "./Icon.astro";
+
+interface Props {
+    authors: string;
+    correspondingAuthor?: string;
+}
+
+const { authors, correspondingAuthor } = Astro.props;
+const ownerNames = [SITE.author, "Xue-qiang Lu"];
+const corresponding = correspondingAuthor?.trim().toLowerCase();
+const markedNames = [...ownerNames, correspondingAuthor?.trim()]
+    .filter((name): name is string => Boolean(name))
+    .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const parts = authors.split(new RegExp(`\\b(${markedNames.join("|")})\\b`, "gi"));
+const label = languageFor(Astro.url.pathname) === "zh" ? "通讯作者" : "Corresponding author";
+---
+
+<span>{parts.map((part) => {
+    const name = part.toLowerCase();
+    const display = ownerNames.some((owner) => name === owner.toLowerCase()) ? <strong>{part}</strong> : part;
+    return name === corresponding ? (
+        <span class="whitespace-nowrap">
+            {display}<sup title={label}><Icon name="Mail" size="1em" class="inline-block" />
+                <span class="sr-only"> {label}</span>
+            </sup>
+        </span>
+    ) : display;
+})}</span>

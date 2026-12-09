@@ -1,0 +1,14 @@
+{
+  "name": "academic-portfolio-local-comments",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^26.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@waline/vercel": "1.43.9"
+  }
+}

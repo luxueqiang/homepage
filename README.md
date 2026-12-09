@@ -1,5 +1,53 @@
 # 🎓 Academic Portfolio Astro
 
+## 修改自己的网站
+
+右上角的 **中文 / English** 切换语言。英文资料在 [`content_ENG`](content_ENG/)，中文资料在 [`content_CN`](content_CN/)。两套栏目结构相同，分别编辑即可。中文简历和多数条目正文带有简短示例，用来替换成你的正式资料。同一篇文章的中英文文件使用相同的 `slug`，可以从文章页直接切换，缺少另一语言版本时会回到对应栏目。
+
+打开根目录的 [`content_ENG`](content_ENG/)，按网页栏目找到对应的文件夹。改完按 **⌘S** 保存，再回到[本地预览](http://127.0.0.1:4321/)查看。
+
+| 网页上看到的内容 | 打开哪个文件 |
+| --- | --- |
+| **About** 首页正文、左栏姓名、单位、简介和头像 | [`content_ENG/0-about/About Me.md`](content_ENG/0-about/About%20Me.md) |
+| **Publications** 论文 | [`content_ENG/1-publications/`](content_ENG/1-publications/) |
+| **Talks** 报告 | [`content_ENG/2-talks/`](content_ENG/2-talks/) |
+| **Teaching** 教学 | [`content_ENG/3-teaching/`](content_ENG/3-teaching/) |
+| **Projects** 项目 | [`content_ENG/4-projects/`](content_ENG/4-projects/) |
+| **Blog** 博客 | [`content_ENG/5-blog/`](content_ENG/5-blog/) |
+| **CV** 页标题、工作经历、教育经历、技能和简历正文 | [`content_ENG/6-cv/Curriculum Vitae.md`](content_ENG/6-cv/Curriculum%20Vitae.md) |
+
+- **换姓名**：在 `About Me.md` 改 `name`，各页左栏都会更新。浏览器标签的网站名称和页脚署名在 [`site.ts`](src/config/site.ts) 的 `title` 和 `author`。
+- **换头像**：把照片放进 [`public`](public/)，再把 `About Me.md` 的 `avatar` 改成照片文件名，例如 `"my-photo.jpg"`。
+- **改首页或 CV 标题**：在对应的 `.md` 文件开头改 `pageTitle` 和 `pageSubtitle`。保留开头成对的 `---`。第二个 `---` 下面可以直接写正文。
+- **加一篇论文、博客或项目**：复制相应文件夹里的一份 `.md`，把副本的文件名和开头的 `title` 一起改成新标题，并给新文章填一个独立的 `slug`，例如 `flume-notes`。已有文章改标题时保留 `slug`，原链接和评论可继续使用。该栏目列表的标题和副标题在同文件夹的 `page.json`。**Tags** 会从各条目的 `tags` 自动生成。
+- **改顶部菜单或左栏图标链接**：菜单名称在 [`navigation.ts`](src/config/navigation.ts)，邮箱、GitHub 等地址在 [`social.ts`](src/config/social.ts)。
+
+重新启动本地预览时，在项目根目录运行 `npm run dev -- --base /`。
+
+## 论文被引次数
+
+论文 Markdown 的 `doi` 用于自动查询 Crossref。要并列显示 Google Scholar 的被引次数，在 `google_scholar` 中填入该论文在 Google Scholar 的 `citation_for_view` ID、最近确认的 `count` 和日期 `checked_on`。中英文论文使用同一个 Google Scholar ID。
+
+正式发布时，在新网站仓库的 **Settings → Secrets and variables → Actions** 添加 `SERPAPI_KEY`。GitHub Pages 工作流每天通过 [SerpApi 的 Google Scholar 论文接口](https://serpapi.com/google-scholar-author-citation) 更新统计并重新发布。未配置密钥或查询暂时失败时，页面显示最近成功读取或手动确认的次数。本地调试也可以从启动 Astro 的终端设置这个环境变量。密钥仅供服务端使用。
+
+## 博客匿名评论
+
+每篇博客底部都有自己的评论区。同一 `slug` 的中英文版本共享评论。访客只需填写正文，也可以自选昵称。评论数据保存在项目的 `.waline/waline.sqlite`，通常重启服务后仍在。
+
+本地评论服务需要 Node.js 26。第一次在这台电脑上配置时，在项目根目录运行 `npm ci --prefix scripts/local-comments`。之后在两个终端分别运行 `npm run dev -- --base /` 和 `npm run comments:dev`，再打开[博客预览](http://127.0.0.1:4321/posts/)。
+
+正式发布时，用公开的 HTTPS 地址部署 [Waline 评论服务](https://waline.js.org/en/guide/deploy/)，并在构建 Astro 时设置 `PUBLIC_WALINE_SERVER_URL`。GitHub Pages 继续托管 Astro 页面，Waline 单独保存评论。`.waline` 是本地数据目录，无需提交到 Git。
+
+本地首次启动使用 Waline 官方的[空白 SQLite 数据库模板](https://github.com/walinejs/waline/blob/main/assets/waline.sqlite)。
+
+## 访客地图
+
+中英文主页的地图从同一个只读服务获取最近 30 分钟和历史访客城市。页面打开时立即查询，停留时每分钟刷新。城市中心坐标来自 [GeoNames](https://www.geonames.org/export/)，找不到坐标的城市仍会显示在列表里。地图底图来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)。
+
+1. 在 Google Cloud 启用 Google Analytics Data API，为读取服务创建服务账号，并在 GA4 媒体资源 `437463510` 的访问权限管理中授予它 **Viewer** 权限。[Google 指南](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
+2. 解压 [GeoNames cities500](https://download.geonames.org/export/dump/cities500.zip)。运行 `npm ci --prefix scripts/visitor-map`，再运行 `GEONAMES_CITIES_FILE=/路径/cities500.txt GOOGLE_APPLICATION_CREDENTIALS=/路径/服务账号凭据.json npm start --prefix scripts/visitor-map`。凭据保存在项目目录之外。本地 Astro 预览读取 `http://127.0.0.1:4323/visitors`。如媒体资源共用多个站点，设置 `GA4_STREAM_ID` 为旧站数据流的数字 ID。
+3. 正式发布时，将读取服务部署为 HTTPS，并在 Astro 构建环境设置 `PUBLIC_VISITOR_MAP_URL` 为服务的 `/visitors` 地址，设置 `PUBLIC_GA4_ID=G-NXWEYZXBF3` 以继续收集新站访问。服务账号凭据只放在后台。生产构建未配置地图服务地址时会隐藏地图。
+
 [![Astro](https://img.shields.io/badge/ASTRO-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind](https://img.shields.io/badge/TAILWIND-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -58,44 +106,45 @@ This project follows a centralized configuration architecture and is driven enti
 ```text
 /
 ├── public/                 # Static assets (images, favicon, robots.txt)
+├── content_CN/             # 中文资料，栏目结构与英文相同
+├── content_ENG/            # English content, grouped by page
+│   ├── 0-about/About Me.md
+│   ├── 1-publications/
+│   ├── 2-talks/
+│   ├── 3-teaching/
+│   ├── 4-projects/
+│   ├── 5-blog/
+│   └── 6-cv/Curriculum Vitae.md
 ├── src/
 │   ├── assets/             # Global icons (`icons.ts`)
 │   ├── components/         # Reusable Astro UI components (Tailwind classes used for styling)
 │   ├── config/             # ⚙️ ALL GLOBAL CONFIGURATION LIVES HERE
 │   │   ├── site.ts         # Meta details & Analytics (SITE, THEME_CONFIG, SETTINGS)
-│   │   ├── pages.ts        # Enable/Disable sections & subtitles (PAGES)
+│   │   ├── pages.ts        # Loads listing-page settings from content_ENG/*/page.json
 │   │   ├── themes.ts       # Color palettes
 │   │   ├── navigation.ts   # Navbar links (NAV_LINKS)
 │   │   └── social.ts       # Social media links (SOCIALS)
-│   ├── content/            # 📝 ALL MARKDOWN CONTENT LIVES HERE
-│   │   ├── bio.md
-│   │   ├── cv.md
-│   │   ├── posts/
-│   │   ├── projects/
-│   │   ├── publications/
-│   │   ├── talks/
-│   │   └── teaching/
 │   ├── layouts/            # Page layout wrappers
 │   ├── pages/              # Astro routing
 │   ├── styles/             # Global CSS (`global.css` - Theme colors, base styles)
-│   └── types/              # TypeScript interfaces (content, display, config, themes)
-└── content.config.ts       # Zod schemas for all markdown collections
+│   ├── types/              # TypeScript interfaces (content, display, config, themes)
+│   └── content.config.ts   # Zod schemas for all markdown collections
 ```
 
 ## 📖 Documentation & Setup
 
 For a comprehensive, step-by-step guide on how to configure your site, modify the design, and write new content, please refer to the dedicated setup post included in this template:
 
-**👉 [Setting up Your Academic Portfolio](src/content/posts/setting-up-portfolio.md)**
+**👉 [Setting up Your Academic Portfolio](content_ENG/5-blog/Setting%20up%20Your%20Academic%20Portfolio.md)**
 
 
 ## 📋 Configuration
 
-All configuration is managed centrally in the `src/config` directory. Modify these files to personalize your portfolio without touching any UI code:
+Site-wide settings are in `src/config`, and individual page settings are in `content_ENG`. Modify these files to personalize your portfolio without touching any UI code:
 
 | File | Purpose |
 | :--- | :--- |
-| [`pages.ts`](src/config/pages.ts) | Enable/disable entire sections (e.g., `talks`, `teaching`) and set page subtitles. |
+| [`content_ENG/`](content_ENG/) | Edit page text and titles. Listing-page settings are in each section's `page.json`. |
 | [`themes.ts`](src/config/themes.ts) | Define and manage all color palettes. Use `THEME_CONFIG` in `site.ts` to apply. |
 | [`site.ts`](src/config/site.ts) | Manage metadata, analytics keys (Umami/GA4), and critical file paths. |
 | [`navigation.ts`](src/config/navigation.ts) | Define the primary navigation bar links. |

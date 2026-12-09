@@ -1,16 +1,20 @@
 ---
-import { SITE, SOCIALS, SOCIAL_ICONS } from "../../config";
+import { SOCIALS, SOCIAL_ICONS } from "../../config";
+import { languageFor } from "../../utils/language";
 import { getCollection } from "astro:content";
 import Icon from "../ui/Icon.astro";
+import VisitorMap from "./VisitorMap.astro";
 import { Image } from 'astro:assets';
 
-const activeSocials = SOCIALS.filter((s) => s.isActive);
-const bioCollection = await getCollection("bio");
+const activeSocials = SOCIALS.filter((s) => s.isActive)
+    .sort((a, b) => a.name.replaceAll(" ", "").length - b.name.replaceAll(" ", "").length);
+const language = languageFor(Astro.url.pathname);
+const bioCollection = await getCollection(language === "zh" ? "bioZh" : "bio");
 const bio = bioCollection[0]?.data;
 ---
 
-<aside class="sidebar max-lg:flex-row max-lg:flex-wrap max-lg:gap-3 max-md:gap-2">
-    <div class="flex flex-col items-center text-center max-lg:flex-row max-lg:text-left max-lg:gap-3 max-lg:items-center max-md:gap-2">
+<aside class="sidebar profile-sidebar max-lg:flex-row max-lg:flex-wrap max-lg:gap-3 max-md:gap-2" transition:name={`profile-${language}`} transition:persist>
+    <div class="profile-content flex flex-col items-center text-center max-lg:flex-row max-lg:text-left max-lg:gap-3 max-lg:items-center max-md:gap-2">
         {bio?.avatar && (
             <Image
                 src={`/${bio.avatar}`}
@@ -23,18 +27,12 @@ const bio = bioCollection[0]?.data;
                 loading="eager"
             />
         )}
-        <div class="flex flex-col items-center max-lg:items-start">
+        <div class="profile-details flex flex-col items-center max-lg:items-start">
             {bio?.name && <h1 class="sidebar-name">{bio.name}</h1>}
-            {bio?.institution && (
-                <p class="sidebar-info">
-                    <Icon name="Institution" size={24} />
-                    {bio.institution}
-                </p>
-            )}
             {bio?.shortBio && (
                 <p class="sidebar-bio mt-2 max-md:hidden">{bio.shortBio}</p>
             )}
-            <div class="flex gap-1 flex-wrap items-center justify-center max-lg:justify-start mt-3">
+            <div class="profile-links flex gap-1 flex-wrap items-center justify-center max-lg:justify-start mt-3">
                 {activeSocials.map((social) => (
                     <a
                         href={social.href}
@@ -42,12 +40,31 @@ const bio = bioCollection[0]?.data;
                         title={social.linkTitle}
                         target="_blank"
                         rel="noreferrer"
-                        class="social-link"
+                        class="profile-link"
                     >
-                        <Icon name={SOCIAL_ICONS[social.name] || social.name} size={24} />
+                        <Icon name={SOCIAL_ICONS[social.name] || social.name} size={19} />
+                        <span>{social.name}</span>
                     </a>
                 ))}
+                {bio?.location && (
+                    <div class="profile-link profile-location">
+                        <Icon name="MapPin" size={19} />
+                        <span>{bio.location}</span>
+                    </div>
+                )}
+                {bio?.institution && (
+                    <a
+                        href="https://www.imde.ac.cn/"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="profile-link profile-affiliation"
+                    >
+                        <Icon name="IMHE" size={19} />
+                        <span>{bio.institution}</span>
+                    </a>
+                )}
             </div>
+            <VisitorMap language={language} />
         </div>
     </div>
 </aside>

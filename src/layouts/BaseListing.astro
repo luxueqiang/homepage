@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BaseItemCard from "../components/ui/BaseItemCard.astro";
+import Icon from "../components/ui/Icon.astro";
+import { languageFor, languageUrl } from "../utils/language";
 import { getListingItem } from "../utils/adapters";
 
 interface Props {
@@ -14,6 +16,8 @@ interface Props {
 
 const { collection, title, subtitle, entries: manualEntries, page } = Astro.props;
 
+const language = languageFor(Astro.url.pathname);
+const chinese = language === "zh";
 let entries = manualEntries || (collection !== "all" ? await getCollection(collection as any) : []);
 if (page) entries = page.data;
 
@@ -22,35 +26,55 @@ const sortedEntries = entries.sort((a: any, b: any) => {
     const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
     return dateB - dateA;
 });
+const groups = collection === "publications" ? [
+    {
+        heading: chinese ? "期刊论文" : "Journal Articles",
+        icon: "Paper",
+        items: sortedEntries.filter((entry: any) => entry.data.publication_type !== "conference"),
+    },
+    {
+        heading: chinese ? "会议论文" : "Conference Papers",
+        icon: "Presentation",
+        items: sortedEntries.filter((entry: any) => entry.data.publication_type === "conference"),
+    },
+] : [{ heading: undefined, icon: undefined, items: sortedEntries }];
 ---
 
 <BaseLayout title={title}>
     {(title || subtitle) && (
-        <header class="page-header">
+        <header class:list={["page-header", { "publication-header": collection === "publications" }]}>
             {title && <h1 class="page-title">{title}</h1>}
             {subtitle && <p class="page-subtitle">{subtitle}</p>}
         </header>
     )}
 
-    <section class="item-list">
-        {sortedEntries.map((entry: any) => {
-            const item = getListingItem(entry);
-            return <BaseItemCard {...item} href={`/${collection}/${entry.id}`} />;
-        })}
-    </section>
+    {groups.map(({ heading, icon, items }) => (!heading || items.length > 0) && (
+        <section class:list={["item-list", { "publication-list": collection === "publications" }]} aria-label={heading}>
+            {heading && icon && (
+                <h2 class="title-lg publication-section-title">
+                    <span aria-hidden="true"><Icon name={icon} size="1em" class="card-meta-icon" /></span>
+                    {heading}
+                </h2>
+            )}
+            {items.map((entry: any) => {
+                const item = getListingItem(entry);
+                return <BaseItemCard {...item} href={languageUrl(`/${collection}/${entry.id}`, language)} />;
+            })}
+        </section>
+    ))}
 
     {page && page.lastPage > 1 && (
         <nav class="pagination">
             {page.url.prev ? (
-                <a href={page.url.prev} class="pagination-link">Newer</a>
+                <a href={page.url.prev} class="pagination-link">{chinese ? "上一页" : "Newer"}</a>
             ) : (
-                <span class="pagination-inactive">Newer</span>
+                <span class="pagination-inactive">{chinese ? "上一页" : "Newer"}</span>
             )}
-            <span class="pagination-info">Page {page.currentPage} of {page.lastPage}</span>
+            <span class="pagination-info">{chinese ? `第 ${page.currentPage} 页，共 ${page.lastPage} 页` : `Page ${page.currentPage} of ${page.lastPage}`}</span>
             {page.url.next ? (
-                <a href={page.url.next} class="pagination-link">Older</a>
+                <a href={page.url.next} class="pagination-link">{chinese ? "下一页" : "Older"}</a>
             ) : (
-                <span class="pagination-inactive">Older</span>
+                <span class="pagination-inactive">{chinese ? "下一页" : "Older"}</span>
             )}
         </nav>
     )}

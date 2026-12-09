@@ -4,6 +4,8 @@ scripts/gen-favicon/favicons/
 dist/
 # generated types
 .astro/
+.waline/
+.scholar-citations/
 
 # dependencies
 node_modules/

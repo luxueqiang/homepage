@@ -1,4 +1,6 @@
 ---
+import { languageFor } from "../../utils/language";
+
 interface Props {
     href: string;
     label: string;
@@ -8,5 +10,5 @@ const { href, label } = Astro.props;
 ---
 
 <a href={href} class="back-link">
-    Go back to {label}
+    {languageFor(Astro.url.pathname) === "zh" ? "返回列表" : `Go back to ${label}`}
 </a>

@@ -2,27 +2,31 @@
 import { getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Timeline from "../../components/ui/Timeline.astro";
+import { languageFor } from "../../utils/language";
 import { PAGES } from "../../config";
 
 if (PAGES.cv.isActive === false) {
     return Astro.redirect("/404");
 }
 
-const cvEntry = await getEntry("cv", "cv");
+const chinese = languageFor(Astro.url.pathname) === "zh";
+const cvEntry = await getEntry(chinese ? "cvZh" : "cv", "cv");
 if (!cvEntry) {
     throw new Error(
-        "CV content not found. Please ensure src/content/cv.md exists.",
+        "CV content not found. Please ensure content_ENG/6-cv/Curriculum Vitae.md or content_CN/6-cv/个人简历.md exists.",
     );
 }
 
 const { Content } = await render(cvEntry);
-const { name, title, experience = [], education = [] } = cvEntry.data;
+const { pageTitle, pageSubtitle, experience = [], education = [] } = cvEntry.data;
+const title = pageTitle ?? PAGES.cv.title;
+const subtitle = pageSubtitle ?? PAGES.cv.subtitle;
 ---
 
-<BaseLayout title={PAGES.cv.title}>
+<BaseLayout title={title}>
     <header class="page-header">
-        <h1 class="page-title">{PAGES.cv.title}</h1>
-        <p class="page-subtitle">{PAGES.cv.subtitle}</p>
+        <h1 class="page-title">{title}</h1>
+        <p class="page-subtitle">{subtitle}</p>
     </header>
 
     <div class="container-narrow">
@@ -30,7 +34,7 @@ const { name, title, experience = [], education = [] } = cvEntry.data;
             experience.length > 0 && (
                 <section class="section">
                     <h2 class="section-title border-b border-border pb-2">
-                        Professional Experience
+                        {chinese ? "工作经历" : "Professional Experience"}
                     </h2>
                     <Timeline items={experience.map(exp => ({
                         title: exp.role,
@@ -46,7 +50,7 @@ const { name, title, experience = [], education = [] } = cvEntry.data;
             education.length > 0 && (
                 <section class="section">
                     <h2 class="section-title border-b border-border pb-2">
-                        Education
+                        {chinese ? "教育经历" : "Education"}
                     </h2>
                     <Timeline items={education.map(edu => ({
                         title: edu.degree,

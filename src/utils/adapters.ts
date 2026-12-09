@@ -15,9 +15,13 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
         description: d.description,
         date: formatDate(d.date),
         authors: d.author,
+        correspondingAuthor: d.corresponding_author,
+        isJournal: Boolean(d.journal),
         extraInput: d.journal || d.event || d.institution,
         tags: d.tags || [],
         externalUrl: d.external_url,
+        doi: d.doi,
+        googleScholar: d.google_scholar,
         image: d.image,
     };
 }

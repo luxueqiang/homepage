@@ -4,6 +4,8 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
 
 permissions:
   contents: read
@@ -17,8 +19,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       
+      - name: Restore Google Scholar citation counts
+        uses: actions/cache@v4
+        with:
+          path: .scholar-citations
+          key: scholar-citations-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: scholar-citations-${{ runner.os }}-
       - name: Install, build, and upload
         uses: withastro/action@v3
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         with:
           node-version: 22
 

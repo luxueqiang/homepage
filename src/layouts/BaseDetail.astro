@@ -4,7 +4,10 @@ import BaseLayout from "./BaseLayout.astro";
 import BackLink from "../components/ui/BackLink.astro";
 import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
+import CitationCount from "../components/ui/CitationCount.astro";
+import CardByline from "../components/ui/CardByline.astro";
 import { getDetailItem } from "../utils/adapters";
+import { languageFor, languageUrl } from "../utils/language";
 import { SITE } from "../config";
 
 interface Props {
@@ -13,21 +16,14 @@ interface Props {
 }
 
 const { collection, id } = Astro.props;
-const entry = (await getEntry(collection, id)) as any;
+const language = languageFor(Astro.url.pathname);
+const chinese = language === "zh";
+const entry = (await getEntry(chinese ? `${collection}Zh` : collection, id)) as any;
 
 if (!entry) return Astro.redirect("/404");
 
 const { Content } = await render(entry);
 const detail = getDetailItem(entry, collection);
-
-const meta = [];
-if (detail.date) meta.push({ label: "Date", value: detail.date, icon: "Calendar" });
-if (detail.authors) meta.push({ label: "Author", value: detail.authors, icon: "User" });
-if (detail.extraInput) {
-    const icon = "Institution";
-    const label = collection === "publications" ? "Journal" : collection === "talks" ? "Event" : collection === "teaching" ? "Institution" : "Info";
-    meta.push({ label, value: detail.extraInput, icon });
-}
 
 const description = entry.data.description || detail.description || SITE.desc;
 const ogImage = entry.data.image || SITE.ogImage;
@@ -35,10 +31,10 @@ const ogImage = entry.data.image || SITE.ogImage;
 
 <BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
     <div class="flex justify-between items-center mb-4">
-        <BackLink href={detail.backHref} label={collection} />
+        <BackLink href={languageUrl(detail.backHref, language)} label={collection} />
         {detail.externalUrl && (
             <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
-                View external
+                {chinese ? "查看原文" : "View external"}
             </a>
         )}
     </div>
@@ -46,14 +42,16 @@ const ogImage = entry.data.image || SITE.ogImage;
     <article>
         <h1 class="page-title mb-4">{detail.title}</h1>
 
-        {meta.length > 0 && (
-            <div class="card-meta mb-4">
-                {meta.map((m: any) => (
-                    <span class="flex items-center gap-1">
-                        <Icon name={m.icon} size={14} />
-                        <span>{m.value}</span>
+        {(detail.date || detail.authors || detail.extraInput || detail.doi) && (
+            <div class:list={["card-meta mb-4", { "publication-meta": collection === "publications" }]}>
+                <CardByline date={detail.date} authors={detail.authors} correspondingAuthor={detail.correspondingAuthor} />
+                {detail.extraInput && (
+                    <span class:list={[{ "text-blue-700 dark:text-blue-400": collection === "publications" }]}>
+                        <Icon name="Institution" size="1em" class="card-meta-icon" />
+                        <span>{detail.extraInput}</span>
                     </span>
-                ))}
+                )}
+                {detail.doi && <CitationCount doi={detail.doi} googleScholar={detail.googleScholar} />}
             </div>
         )}
 

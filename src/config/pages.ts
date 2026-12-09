@@ -1,4 +1,9 @@
 import type { PagesConfig } from "../types";
+import blog from "../../content_ENG/5-blog/page.json";
+import publications from "../../content_ENG/1-publications/page.json";
+import talks from "../../content_ENG/2-talks/page.json";
+import projects from "../../content_ENG/4-projects/page.json";
+import teaching from "../../content_ENG/3-teaching/page.json";
 
 export const PAGES: PagesConfig = {
     home: {
@@ -6,31 +11,11 @@ export const PAGES: PagesConfig = {
         subtitle: "",
         isActive: true,
     },
-    blog: {
-        title: "Blog",
-        subtitle: "Thoughts on physics, philosophy, and music.",
-        isActive: true,
-    },
-    publications: {
-        title: "Publications",
-        subtitle: "A collection of research papers and scientific articles.",
-        isActive: true,
-    },
-    talks: {
-        title: "Talks & Presentations",
-        subtitle: "Public lectures, colloquia, and conference presentations.",
-        isActive: true,
-    },
-    projects: {
-        title: "Code & Projects",
-        subtitle: "Open source contributions and technological experiments.",
-        isActive: true,
-    },
-    teaching: {
-        title: "Teaching",
-        subtitle: "Academic courses and educational materials.",
-        isActive: true,
-    },
+    blog,
+    publications,
+    talks,
+    projects,
+    teaching,
     tags: {
         title: "Tags",
         subtitle: "Explore content by topic.",

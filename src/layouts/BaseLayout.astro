@@ -1,7 +1,9 @@
 ---
 import { SITE, THEME_CONFIG, ANALYTICS, THEMES } from "../config";
+import { getEntry } from "astro:content";
 import { ClientRouter } from "astro:transitions";
 import LeftSidebar from "../components/layout/LeftSidebar.astro";
+import { languageFor, alternateLanguageUrl } from "../utils/language";
 import RightMain from "../components/layout/RightMain.astro";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -32,9 +34,12 @@ const {
     description = SITE.desc, 
     ogImage = SITE.ogImage,
     ogType = "website",
-    robots = "index, follow"
+    robots = "index, follow",
 } = Astro.props;
 
+const language = languageFor(Astro.url.pathname);
+const alternateUrl = await alternateLanguageUrl(Astro.url.pathname);
+const siteTitle = language === "zh" ? (await getEntry("bioZh", "about-me"))?.data.name ?? SITE.title : SITE.title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.website);
 
 const jsonLd = {
@@ -48,7 +53,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={language === "zh" ? "zh-CN" : SITE.lang}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -101,8 +106,8 @@ const jsonLd = {
         <link rel="canonical" href={canonicalURL} />
 
         <!-- General Meta Tags -->
-        <title>{title} | {SITE.title}</title>
-        <meta name="title" content={`${title} | ${SITE.title}`} />
+        <title>{title} | {siteTitle}</title>
+        <meta name="title" content={`${title} | ${siteTitle}`} />
         <meta name="description" content={description} />
         <meta name="author" content={SITE.author} />
 
@@ -220,7 +225,7 @@ const jsonLd = {
     >
         <div class="flex max-lg:flex-col mx-auto max-w-6xl w-full min-h-screen">
             <LeftSidebar />
-            <RightMain>
+            <RightMain alternateUrl={alternateUrl}>
                 <slot />
             </RightMain>
         </div>
