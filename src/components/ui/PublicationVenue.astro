@@ -15,7 +15,7 @@ const ranking = journalRankings[name];
 const chinese = languageFor(Astro.url.pathname) === "zh";
 
 function formatRank(tier: number, top: boolean) {
-    return chinese ? `${tier} 区（${top ? "TOP" : "非 TOP"}）` : `Tier ${tier} (${top ? "TOP" : "Non-TOP"})`;
+    return chinese ? `${tier} 区（${top ? "TOP" : "非 TOP"}）` : `Ranking ${tier} (${top ? "TOP" : "Non-TOP"})`;
 }
 ---
 
