@@ -21,5 +21,3 @@ tags:
 ---
 
 Flume experiments examine how inflow discharge and bed erodibility affect landslide-dam outburst hydrographs.
-
-[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AzYLM7Y9cAGgC)

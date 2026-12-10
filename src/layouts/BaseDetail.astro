@@ -28,6 +28,13 @@ const detail = getDetailItem(entry, collection);
 
 const description = entry.data.description || detail.description || SITE.desc;
 const ogImage = entry.data.image || SITE.ogImage;
+const scholarId = detail.googleScholar?.id;
+const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLSearchParams({
+    view_op: "view_citation",
+    hl: "en",
+    user: scholarId.split(":")[0],
+    citation_for_view: scholarId,
+})}`;
 ---
 
 <BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
@@ -49,7 +56,7 @@ const ogImage = entry.data.image || SITE.ogImage;
                 {detail.extraInput && (
                     <span class:list={[{ "text-blue-700 dark:text-blue-400": collection === "publications" }]}>
                         <Icon name="Institution" size="1em" class="card-meta-icon" />
-                        <span>{detail.extraInput}</span>
+                        <span class:list={[{ "font-bold": detail.isJournal }]}>{detail.extraInput}</span>
                     </span>
                 )}
                 {detail.doi && <CitationCount doi={detail.doi} googleScholar={detail.googleScholar} />}
@@ -66,6 +73,9 @@ const ogImage = entry.data.image || SITE.ogImage;
 
         <div class="prose">
             <Content />
+            {scholarUrl && (
+                <p><a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="content-link">[Google Scholar]</a></p>
+            )}
         </div>
 
         <slot name="share" />

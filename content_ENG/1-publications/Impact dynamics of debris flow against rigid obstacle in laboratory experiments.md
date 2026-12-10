@@ -22,5 +22,3 @@ tags:
 ---
 
 Laboratory measurements of debris-flow impacts on a rigid obstacle compare vertical jetting and momentum-jump regimes and assess analytical predictions of runup and impact load.
-
-[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AYsMSGLbcyi4C)

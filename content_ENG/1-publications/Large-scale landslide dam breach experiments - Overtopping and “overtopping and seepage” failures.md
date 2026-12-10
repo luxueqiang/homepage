@@ -23,5 +23,3 @@ tags:
 ---
 
 Two large-scale field experiments compare overtopping failure with combined overtopping and seepage, examining differences in breach evolution, outburst discharge, and downstream channel change.
-
-[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3ATyk-4Ss8FVUC)
