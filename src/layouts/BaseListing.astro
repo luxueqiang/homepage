@@ -74,7 +74,7 @@ const groups = collection === "publications" ? [
                     {...item}
                     href={languageUrl(`/${collection}/${entry.id}`, language)}
                     publicationType={collection === "publications" ? entry.data.publication_type : undefined}
-                    externalLinkLabel={collection === "publications" ? "[Original Link]" : undefined}
+                    externalLinkLabel={collection === "talks" ? "[Presentation Slides]" : undefined}
                 />;
             })}
         </section>

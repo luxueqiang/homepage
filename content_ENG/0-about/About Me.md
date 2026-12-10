@@ -29,4 +29,4 @@ My research aims to improve the scientific understanding of natural dam failures
 
 ---
 
-If you are interested in further discussions on academic topics related to my research, please don't hesitate to reach out via email at *luxueqiang2018@gmail.com* or *luxueqiang18@mails.ucas.ac.cn*.
+If you are interested in further discussions on academic topics related to my research, please don't hesitate to reach out via email at [\[luxueqiang2018@gmail.com\]](mailto:luxueqiang2018@gmail.com) or [\[luxueqiang18@mails.ucas.ac.cn\]](mailto:luxueqiang18@mails.ucas.ac.cn).

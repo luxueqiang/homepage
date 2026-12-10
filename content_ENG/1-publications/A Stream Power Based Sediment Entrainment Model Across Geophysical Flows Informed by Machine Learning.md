@@ -22,4 +22,4 @@ tags:
 
 The study uses random forest regression to develop a stream power-based model for sediment entrainment in streamflow, hyperconcentrated flow, and debris flow. On the compiled field and laboratory data, the model achieved an R² of 0.924, compared with 0.427 for the Shields-number-based model.
 
-[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3A0EnyYjriUFMC)
+[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3A0EnyYjriUFMC)

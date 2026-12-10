@@ -22,4 +22,4 @@ tags:
 
 The study applies a two-phase continuum model with visco-inertial rheology to simulate debris-flow dynamics.
 
-[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AY0pCki6q_DkC)
+[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AY0pCki6q_DkC)

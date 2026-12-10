@@ -34,8 +34,8 @@ const ogImage = entry.data.image || SITE.ogImage;
     <div class="flex justify-between items-center mb-4">
         <BackLink href={languageUrl(detail.backHref, language)} label={collection} />
         {detail.externalUrl && (
-            <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
-                {chinese ? "查看原文" : "View external"}
+            <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="content-link">
+                {collection === "talks" ? "[Presentation Slides]" : "[Original Link]"}
             </a>
         )}
     </div>

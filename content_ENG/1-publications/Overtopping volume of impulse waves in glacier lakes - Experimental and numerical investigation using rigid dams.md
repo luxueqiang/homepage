@@ -23,4 +23,4 @@ tags:
 
 Flume experiments and numerical simulations examine how solitary impulse waves run up and overtop rigid dams. The study proposes a relation for overtopping volume based on wave and dam properties.
 
-[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AW7OEmFMy1HYC)
+[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AW7OEmFMy1HYC)

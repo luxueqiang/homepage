@@ -37,7 +37,7 @@ const content = await getContentByTag(tagName);
                 externalUrl: item.data.external_url,
             };
             const href = `/${item.collection}/${item.id}`;
-            return <BaseItemCard {...listingItem} href={href} />;
+            return <BaseItemCard {...listingItem} href={href} externalLinkLabel={item.collection === "talks" ? "[Presentation Slides]" : undefined} />;
         })}
     </section>
 </BaseLayout>

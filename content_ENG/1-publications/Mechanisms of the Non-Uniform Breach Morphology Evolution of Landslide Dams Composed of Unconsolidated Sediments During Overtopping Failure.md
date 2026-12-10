@@ -23,4 +23,4 @@ tags:
 
 This study combines flume experiments and numerical modeling to investigate how overtopping flow erodes loose sediment and shapes the breach of a landslide dam. Xueqiang Lu is the corresponding author.
 
-[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AIjCSPb-OGe4C)
+[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AIjCSPb-OGe4C)

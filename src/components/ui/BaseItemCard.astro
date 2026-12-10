@@ -1,5 +1,4 @@
 ---
-import { languageFor } from "../../utils/language";
 import type { ListingItem } from "../../types";
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
@@ -23,7 +22,7 @@ interface Props {
     googleScholar?: ListingItem["googleScholar"];
 }
 
-const { title, href, publicationType, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, externalLinkLabel, doi, googleScholar } = Astro.props;
+const { title, href, publicationType, description, date, authors, correspondingAuthor, isJournal, extraInput, tags, externalUrl, externalLinkLabel = "[Original Link]", doi, googleScholar } = Astro.props;
 ---
 
 <article class="card">
@@ -60,7 +59,7 @@ const { title, href, publicationType, description, date, authors, correspondingA
         externalUrl && (
             <div class="flex-shrink-0">
                 <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link">
-                    {externalLinkLabel ?? (languageFor(Astro.url.pathname) === "zh" ? "查看" : "View")}
+                    {externalLinkLabel}
                 </a>
             </div>
         )

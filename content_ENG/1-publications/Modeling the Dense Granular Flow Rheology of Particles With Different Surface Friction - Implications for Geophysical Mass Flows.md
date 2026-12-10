@@ -22,4 +22,4 @@ tags:
 
 The study models the rheology of dense granular flows made of particles with different surface friction and examines its implications for geophysical mass flows.
 
-[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AroLk4NBRz8UC)
+[\[Google Scholar\]](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Bg80K9YAAAAJ&citation_for_view=Bg80K9YAAAAJ%3AroLk4NBRz8UC)

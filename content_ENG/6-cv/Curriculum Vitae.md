@@ -37,4 +37,4 @@ education:
 - DamLab V1.0 — numerical system for the spatiotemporal evolution of dam breach (software copyright);
 - Dflow3D V3.0 — numerical simulation of debris flow dynamics (software copyright).
 
-[Download full CV (PDF)](https://drive.google.com/file/d/1ZmHxfHVHcqvccHRcslw-d5ZIsu7USN6h/view?usp=sharing)
+[\[Download full CV (PDF)\]](https://drive.google.com/file/d/1ZmHxfHVHcqvccHRcslw-d5ZIsu7USN6h/view?usp=sharing)
