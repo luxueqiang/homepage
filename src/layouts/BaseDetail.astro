@@ -57,7 +57,7 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
                 {detail.extraInput && (
                     <span class:list={[{ "text-blue-700 dark:text-blue-400": collection === "publications" }]}>
                         <Icon name="Institution" size="1em" class="card-meta-icon" />
-                        {detail.isJournal ? <PublicationVenue venue={detail.extraInput} /> : <span>{detail.extraInput}</span>}
+                        {detail.isJournal ? <PublicationVenue venue={detail.extraInput} conference={entry.data.publication_type === "conference"} /> : <span>{detail.extraInput}</span>}
                     </span>
                 )}
                 {detail.doi && <CitationCount doi={detail.doi} googleScholar={detail.googleScholar} />}

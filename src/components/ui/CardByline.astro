@@ -16,7 +16,7 @@ const { date, authors, correspondingAuthor } = Astro.props;
         {date && (
             <span class="whitespace-nowrap">
                 <Icon name="Calendar" size="1em" class="card-meta-icon" />
-                <span>{date}</span>
+                <span class="byline-date">{date}</span>
             </span>
         )}
         {authors && (

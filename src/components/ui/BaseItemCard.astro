@@ -37,7 +37,7 @@ const { title, href, publicationType, description, date, authors, correspondingA
             {extraInput && (
                 <span class:list={[{ "text-blue-700 dark:text-blue-400": isJournal }]}>
                     <Icon name="Institution" size="1em" class="card-meta-icon" />
-                    {isJournal ? <PublicationVenue venue={extraInput} /> : <span>{extraInput}</span>}
+                    {isJournal ? <PublicationVenue venue={extraInput} conference={publicationType === "conference"} /> : <span>{extraInput}</span>}
                 </span>
             )}
             {doi && <CitationCount doi={doi} {googleScholar} />}

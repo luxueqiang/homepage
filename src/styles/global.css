@@ -310,6 +310,16 @@ a:hover,
     column-gap: 1.25rem;
 }
 
+.publication-list .byline-date,
+.publication-meta .byline-date {
+    font-style: italic;
+}
+
+.publication-list .card-meta > [data-citation-doi],
+.publication-meta > [data-citation-doi] {
+    flex-basis: 100%;
+}
+
 .publication-list + .publication-list {
     margin-top: 3rem;
 }

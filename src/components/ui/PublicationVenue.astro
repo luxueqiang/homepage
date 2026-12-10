@@ -1,12 +1,26 @@
 ---
+import { journalRankings } from "../../config/journal-rankings";
+import { languageFor } from "../../utils/language";
+
 interface Props {
     venue: string;
+    conference?: boolean;
 }
 
-const { venue } = Astro.props;
+const { venue, conference } = Astro.props;
 const detailsStart = venue.search(/,\s*\d/);
 const name = detailsStart === -1 ? venue : venue.slice(0, detailsStart);
 const details = detailsStart === -1 ? "" : venue.slice(detailsStart);
+const ranking = journalRankings[name];
+const chinese = languageFor(Astro.url.pathname) === "zh";
+
+function formatRank(tier: number, top: boolean) {
+    return chinese ? `${tier} 区（${top ? "TOP" : "非 TOP"}）` : `Tier ${tier} (${top ? "TOP" : "Non-TOP"})`;
+}
 ---
 
-<span><strong class="font-bold">{name}</strong>{details}</span>
+<span>
+    <strong class="font-bold">{name}</strong>{details}
+    {ranking && <span class="journal-rankings">{` · ${chinese ? "中科院" : "CAS"} 2025 ${formatRank(ranking.casTier, ranking.casTop)} · ${chinese ? "新锐" : "Xinrui"} 2026 ${formatRank(ranking.xinruiTier, ranking.xinruiTop)}`}</span>}
+    {conference && <span>{chinese ? " · 期刊分区不适用" : " · Journal rankings N/A"}</span>}
+</span>
