@@ -1,0 +1,12 @@
+---
+interface Props {
+    venue: string;
+}
+
+const { venue } = Astro.props;
+const detailsStart = venue.search(/,\s*\d/);
+const name = detailsStart === -1 ? venue : venue.slice(0, detailsStart);
+const details = detailsStart === -1 ? "" : venue.slice(detailsStart);
+---
+
+<span><strong class="font-bold">{name}</strong>{details}</span>

@@ -4,6 +4,7 @@ import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
 import CitationCount from "./CitationCount.astro";
 import CardByline from "./CardByline.astro";
+import PublicationVenue from "./PublicationVenue.astro";
 
 interface Props {
     title: string;
@@ -36,7 +37,7 @@ const { title, href, publicationType, description, date, authors, correspondingA
             {extraInput && (
                 <span class:list={[{ "text-blue-700 dark:text-blue-400": isJournal }]}>
                     <Icon name="Institution" size="1em" class="card-meta-icon" />
-                    <span class:list={[{ "font-bold": isJournal }]}>{extraInput}</span>
+                    {isJournal ? <PublicationVenue venue={extraInput} /> : <span>{extraInput}</span>}
                 </span>
             )}
             {doi && <CitationCount doi={doi} {googleScholar} />}
