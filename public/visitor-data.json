@@ -1,5 +1,1544 @@
 {
-  "generatedAt": "2026-12-10T15:30:06.004Z",
+  "generatedAt": "2026-12-11T16:36:34.404Z",
   "realtime": [],
-  "history": []
+  "history": [
+    {
+      "name": "Singapore",
+      "country": "SG",
+      "count": 924,
+      "latitude": 1.28967,
+      "longitude": 103.85007
+    },
+    {
+      "name": "Lanzhou",
+      "country": "CN",
+      "count": 399,
+      "latitude": 36.05701,
+      "longitude": 103.83987
+    },
+    {
+      "name": "Ashburn",
+      "country": "US",
+      "count": 23,
+      "latitude": 39.04372,
+      "longitude": -77.48749
+    },
+    {
+      "name": "Hong Kong",
+      "country": "HK",
+      "count": 19,
+      "latitude": 22.27832,
+      "longitude": 114.17469
+    },
+    {
+      "name": "Boardman",
+      "country": "US",
+      "count": 18,
+      "latitude": 41.02423,
+      "longitude": -80.66285
+    },
+    {
+      "name": "Chengdu",
+      "country": "CN",
+      "count": 13,
+      "latitude": 30.66667,
+      "longitude": 104.06667
+    },
+    {
+      "name": "Guangzhou",
+      "country": "CN",
+      "count": 13,
+      "latitude": 23.11667,
+      "longitude": 113.25
+    },
+    {
+      "name": "Aspen",
+      "country": "US",
+      "count": 11,
+      "latitude": 39.1911,
+      "longitude": -106.81754
+    },
+    {
+      "name": "Council Bluffs",
+      "country": "US",
+      "count": 10,
+      "latitude": 41.26194,
+      "longitude": -95.86083
+    },
+    {
+      "name": "Shanghai",
+      "country": "CN",
+      "count": 10,
+      "latitude": 31.22222,
+      "longitude": 121.45806
+    },
+    {
+      "name": "Burnaby",
+      "country": "CA",
+      "count": 8,
+      "latitude": 49.26636,
+      "longitude": -122.95263
+    },
+    {
+      "name": "Calgary",
+      "country": "CA",
+      "count": 8,
+      "latitude": 51.05011,
+      "longitude": -114.08529
+    },
+    {
+      "name": "Frankfurt am Main",
+      "country": "DE",
+      "count": 8,
+      "latitude": 50.11552,
+      "longitude": 8.68417
+    },
+    {
+      "name": "London",
+      "country": "GB",
+      "count": 7,
+      "latitude": 51.50853,
+      "longitude": -0.12574
+    },
+    {
+      "name": "Shenzhen",
+      "country": "CN",
+      "count": 7,
+      "latitude": 22.54554,
+      "longitude": 114.0683
+    },
+    {
+      "name": "Karlsruhe",
+      "country": "DE",
+      "count": 6,
+      "latitude": 49.00937,
+      "longitude": 8.40444
+    },
+    {
+      "name": "New York",
+      "country": "US",
+      "count": 6
+    },
+    {
+      "name": "Dhaka",
+      "country": "BD",
+      "count": 5,
+      "latitude": 23.7104,
+      "longitude": 90.40744
+    },
+    {
+      "name": "Ho Chi Minh City",
+      "country": "VN",
+      "count": 5,
+      "latitude": 10.82302,
+      "longitude": 106.62965
+    },
+    {
+      "name": "Luoyang",
+      "country": "CN",
+      "count": 5,
+      "latitude": 34.67345,
+      "longitude": 112.43684
+    },
+    {
+      "name": "Suginami City",
+      "country": "JP",
+      "count": 5
+    },
+    {
+      "name": "Amman",
+      "country": "JO",
+      "count": 4,
+      "latitude": 31.95522,
+      "longitude": 35.94503
+    },
+    {
+      "name": "Beijing",
+      "country": "CN",
+      "count": 4,
+      "latitude": 39.9075,
+      "longitude": 116.39723
+    },
+    {
+      "name": "Los Angeles",
+      "country": "US",
+      "count": 4,
+      "latitude": 34.05223,
+      "longitude": -118.24368
+    },
+    {
+      "name": "North Bergen",
+      "country": "US",
+      "count": 4,
+      "latitude": 40.80427,
+      "longitude": -74.01208
+    },
+    {
+      "name": "Santiago",
+      "country": "CL",
+      "count": 4,
+      "latitude": -33.45694,
+      "longitude": -70.64827
+    },
+    {
+      "name": "Wollongong",
+      "country": "AU",
+      "count": 4,
+      "latitude": -34.424,
+      "longitude": 150.89345
+    },
+    {
+      "name": "Baghdad",
+      "country": "IQ",
+      "count": 3,
+      "latitude": 33.34058,
+      "longitude": 44.40088
+    },
+    {
+      "name": "Chau Djoc",
+      "country": "VN",
+      "count": 3
+    },
+    {
+      "name": "Haiphong",
+      "country": "VN",
+      "count": 3,
+      "latitude": 20.86481,
+      "longitude": 106.68345
+    },
+    {
+      "name": "Paris",
+      "country": "FR",
+      "count": 3,
+      "latitude": 48.85341,
+      "longitude": 2.3488
+    },
+    {
+      "name": "Phan Rang–Thap Cham",
+      "country": "VN",
+      "count": 3
+    },
+    {
+      "name": "San Jose",
+      "country": "US",
+      "count": 3,
+      "latitude": 37.33939,
+      "longitude": -121.89496
+    },
+    {
+      "name": "Setagaya City",
+      "country": "JP",
+      "count": 3
+    },
+    {
+      "name": "Thanh Hoa",
+      "country": "VN",
+      "count": 3,
+      "latitude": 19.8,
+      "longitude": 105.76667
+    },
+    {
+      "name": "Xinxiang",
+      "country": "CN",
+      "count": 3,
+      "latitude": 35.19033,
+      "longitude": 113.80151
+    },
+    {
+      "name": "Zhuhai",
+      "country": "CN",
+      "count": 3,
+      "latitude": 22.27694,
+      "longitude": 113.56778
+    },
+    {
+      "name": "Amritsar",
+      "country": "IN",
+      "count": 2,
+      "latitude": 31.62234,
+      "longitude": 74.87534
+    },
+    {
+      "name": "Budapest",
+      "country": "HU",
+      "count": 2,
+      "latitude": 47.49835,
+      "longitude": 19.04045
+    },
+    {
+      "name": "Buon Ma Thuot",
+      "country": "VN",
+      "count": 2,
+      "latitude": 12.66747,
+      "longitude": 108.03775
+    },
+    {
+      "name": "Butzbach",
+      "country": "DE",
+      "count": 2,
+      "latitude": 50.43395,
+      "longitude": 8.67122
+    },
+    {
+      "name": "Erbil",
+      "country": "IQ",
+      "count": 2,
+      "latitude": 36.19117,
+      "longitude": 44.00943
+    },
+    {
+      "name": "Glenview",
+      "country": "US",
+      "count": 2,
+      "latitude": 42.06975,
+      "longitude": -87.78784
+    },
+    {
+      "name": "Hangzhou",
+      "country": "CN",
+      "count": 2,
+      "latitude": 30.29365,
+      "longitude": 120.16142
+    },
+    {
+      "name": "Hebron (Al Khalil)",
+      "country": "PS",
+      "count": 2
+    },
+    {
+      "name": "Istanbul",
+      "country": "TR",
+      "count": 2,
+      "latitude": 41.01384,
+      "longitude": 28.94966
+    },
+    {
+      "name": "Kuala Lumpur",
+      "country": "MY",
+      "count": 2,
+      "latitude": 3.1412,
+      "longitude": 101.68653
+    },
+    {
+      "name": "Manchester",
+      "country": "GB",
+      "count": 2,
+      "latitude": 53.48095,
+      "longitude": -2.23743
+    },
+    {
+      "name": "Mexico City",
+      "country": "MX",
+      "count": 2,
+      "latitude": 19.42847,
+      "longitude": -99.12766
+    },
+    {
+      "name": "Milan",
+      "country": "IT",
+      "count": 2,
+      "latitude": 45.46427,
+      "longitude": 9.18951
+    },
+    {
+      "name": "Nador",
+      "country": "MA",
+      "count": 2,
+      "latitude": 35.16813,
+      "longitude": -2.93352
+    },
+    {
+      "name": "Nanjing",
+      "country": "CN",
+      "count": 2,
+      "latitude": 32.06167,
+      "longitude": 118.77778
+    },
+    {
+      "name": "Phoenix",
+      "country": "US",
+      "count": 2,
+      "latitude": 33.44838,
+      "longitude": -112.07404
+    },
+    {
+      "name": "Potsdam",
+      "country": "DE",
+      "count": 2,
+      "latitude": 52.39886,
+      "longitude": 13.06566
+    },
+    {
+      "name": "Riffa",
+      "country": "BH",
+      "count": 2
+    },
+    {
+      "name": "Shinjuku City",
+      "country": "JP",
+      "count": 2
+    },
+    {
+      "name": "Tuyen Quang",
+      "country": "VN",
+      "count": 2,
+      "latitude": 21.82356,
+      "longitude": 105.21424
+    },
+    {
+      "name": "Warsaw",
+      "country": "PL",
+      "count": 2,
+      "latitude": 52.22977,
+      "longitude": 21.01178
+    },
+    {
+      "name": "Zhongshan",
+      "country": "CN",
+      "count": 2,
+      "latitude": 22.52306,
+      "longitude": 113.37912
+    },
+    {
+      "name": "59139",
+      "country": "BR",
+      "count": 1
+    },
+    {
+      "name": "72660",
+      "country": "DE",
+      "count": 1
+    },
+    {
+      "name": "9377",
+      "country": "NZ",
+      "count": 1
+    },
+    {
+      "name": "Aachen",
+      "country": "DE",
+      "count": 1,
+      "latitude": 50.77664,
+      "longitude": 6.08342
+    },
+    {
+      "name": "Abidjan",
+      "country": "CI",
+      "count": 1,
+      "latitude": 5.35444,
+      "longitude": -4.00167
+    },
+    {
+      "name": "Accra",
+      "country": "GH",
+      "count": 1,
+      "latitude": 5.55602,
+      "longitude": -0.1969
+    },
+    {
+      "name": "Amsterdam",
+      "country": "NL",
+      "count": 1,
+      "latitude": 52.37403,
+      "longitude": 4.88969
+    },
+    {
+      "name": "Ankara",
+      "country": "TR",
+      "count": 1,
+      "latitude": 39.91987,
+      "longitude": 32.85427
+    },
+    {
+      "name": "Ardabil",
+      "country": "IR",
+      "count": 1,
+      "latitude": 38.2498,
+      "longitude": 48.2933
+    },
+    {
+      "name": "Asuncion",
+      "country": "PY",
+      "count": 1,
+      "latitude": -25.28646,
+      "longitude": -57.647
+    },
+    {
+      "name": "Ba Ria",
+      "country": "VN",
+      "count": 1
+    },
+    {
+      "name": "Baabda",
+      "country": "LB",
+      "count": 1,
+      "latitude": 33.8341,
+      "longitude": 35.54373
+    },
+    {
+      "name": "Bac Ninh",
+      "country": "VN",
+      "count": 1,
+      "latitude": 21.18608,
+      "longitude": 106.07631
+    },
+    {
+      "name": "Balikpapan",
+      "country": "ID",
+      "count": 1,
+      "latitude": -1.26753,
+      "longitude": 116.82887
+    },
+    {
+      "name": "Baltimore",
+      "country": "US",
+      "count": 1,
+      "latitude": 39.29038,
+      "longitude": -76.61219
+    },
+    {
+      "name": "Banguntapan",
+      "country": "ID",
+      "count": 1
+    },
+    {
+      "name": "Barao de Cocais",
+      "country": "BR",
+      "count": 1,
+      "latitude": -19.94583,
+      "longitude": -43.48722
+    },
+    {
+      "name": "Barysaw",
+      "country": "BY",
+      "count": 1,
+      "latitude": 54.2279,
+      "longitude": 28.505
+    },
+    {
+      "name": "Ben Cat",
+      "country": "VN",
+      "count": 1,
+      "latitude": 11.15,
+      "longitude": 106.6
+    },
+    {
+      "name": "Berlin",
+      "country": "DE",
+      "count": 1,
+      "latitude": 52.52437,
+      "longitude": 13.41053
+    },
+    {
+      "name": "Birmingham",
+      "country": "US",
+      "count": 1,
+      "latitude": 33.52066,
+      "longitude": -86.80249
+    },
+    {
+      "name": "Bocholt",
+      "country": "DE",
+      "count": 1,
+      "latitude": 51.83879,
+      "longitude": 6.61531
+    },
+    {
+      "name": "Bogota",
+      "country": "CO",
+      "count": 1,
+      "latitude": 4.60971,
+      "longitude": -74.08175
+    },
+    {
+      "name": "Bucharest",
+      "country": "RO",
+      "count": 1,
+      "latitude": 44.43225,
+      "longitude": 26.10626
+    },
+    {
+      "name": "Bunkyo City",
+      "country": "JP",
+      "count": 1
+    },
+    {
+      "name": "Cape Town",
+      "country": "ZA",
+      "count": 1,
+      "latitude": -33.92584,
+      "longitude": 18.42322
+    },
+    {
+      "name": "Centenario",
+      "country": "AR",
+      "count": 1,
+      "latitude": -38.82955,
+      "longitude": -68.1318
+    },
+    {
+      "name": "Changwon-si",
+      "country": "KR",
+      "count": 1
+    },
+    {
+      "name": "Changzhou",
+      "country": "CN",
+      "count": 1,
+      "latitude": 31.77359,
+      "longitude": 119.95401
+    },
+    {
+      "name": "Chattogram",
+      "country": "BD",
+      "count": 1,
+      "latitude": 22.3384,
+      "longitude": 91.83168
+    },
+    {
+      "name": "Cheyenne",
+      "country": "US",
+      "count": 1,
+      "latitude": 41.13998,
+      "longitude": -104.82025
+    },
+    {
+      "name": "Chi Linh",
+      "country": "VN",
+      "count": 1,
+      "latitude": 21.06667,
+      "longitude": 106.31667
+    },
+    {
+      "name": "Chicago",
+      "country": "US",
+      "count": 1,
+      "latitude": 41.85003,
+      "longitude": -87.65005
+    },
+    {
+      "name": "Chittaranjan",
+      "country": "IN",
+      "count": 1,
+      "latitude": 23.85681,
+      "longitude": 86.90324
+    },
+    {
+      "name": "Chiyoda City",
+      "country": "JP",
+      "count": 1
+    },
+    {
+      "name": "Chlef",
+      "country": "DZ",
+      "count": 1,
+      "latitude": 36.16525,
+      "longitude": 1.33452
+    },
+    {
+      "name": "Chongqing",
+      "country": "CN",
+      "count": 1,
+      "latitude": 29.56026,
+      "longitude": 106.55771
+    },
+    {
+      "name": "Chuzhou",
+      "country": "CN",
+      "count": 1,
+      "latitude": 32.32194,
+      "longitude": 118.29778
+    },
+    {
+      "name": "Cincinnati",
+      "country": "US",
+      "count": 1,
+      "latitude": 39.12711,
+      "longitude": -84.51439
+    },
+    {
+      "name": "Ciudad Lopez Mateos",
+      "country": "MX",
+      "count": 1,
+      "latitude": 19.54367,
+      "longitude": -99.23449
+    },
+    {
+      "name": "College Station",
+      "country": "US",
+      "count": 1,
+      "latitude": 30.62798,
+      "longitude": -96.33441
+    },
+    {
+      "name": "Collierville",
+      "country": "US",
+      "count": 1,
+      "latitude": 35.04204,
+      "longitude": -89.66453
+    },
+    {
+      "name": "Constantine",
+      "country": "DZ",
+      "count": 1,
+      "latitude": 36.365,
+      "longitude": 6.61472
+    },
+    {
+      "name": "Curitiba",
+      "country": "BR",
+      "count": 1,
+      "latitude": -25.42778,
+      "longitude": -49.27306
+    },
+    {
+      "name": "Dalat",
+      "country": "VN",
+      "count": 1
+    },
+    {
+      "name": "Damascus",
+      "country": "SY",
+      "count": 1,
+      "latitude": 33.5102,
+      "longitude": 36.29128
+    },
+    {
+      "name": "Diqing Tibetan Autonomous Prefecture",
+      "country": "CN",
+      "count": 1
+    },
+    {
+      "name": "Dourados",
+      "country": "BR",
+      "count": 1,
+      "latitude": -22.22111,
+      "longitude": -54.80556
+    },
+    {
+      "name": "East Lansing",
+      "country": "US",
+      "count": 1,
+      "latitude": 42.73698,
+      "longitude": -84.48387
+    },
+    {
+      "name": "Erie",
+      "country": "US",
+      "count": 1,
+      "latitude": 42.12922,
+      "longitude": -80.08506
+    },
+    {
+      "name": "Faridpur",
+      "country": "BD",
+      "count": 1,
+      "latitude": 23.60612,
+      "longitude": 89.84064
+    },
+    {
+      "name": "Francisco Beltrao",
+      "country": "BR",
+      "count": 1,
+      "latitude": -26.08111,
+      "longitude": -53.055
+    },
+    {
+      "name": "Frankfurt",
+      "country": "DE",
+      "count": 1
+    },
+    {
+      "name": "Frechen",
+      "country": "DE",
+      "count": 1,
+      "latitude": 50.91485,
+      "longitude": 6.8118
+    },
+    {
+      "name": "Gaborone",
+      "country": "BW",
+      "count": 1,
+      "latitude": -24.65451,
+      "longitude": 25.90859
+    },
+    {
+      "name": "Gieres",
+      "country": "FR",
+      "count": 1,
+      "latitude": 45.17997,
+      "longitude": 5.78935
+    },
+    {
+      "name": "Go Cong",
+      "country": "VN",
+      "count": 1,
+      "latitude": 10.36667,
+      "longitude": 106.66667
+    },
+    {
+      "name": "Guarulhos",
+      "country": "BR",
+      "count": 1,
+      "latitude": -23.46278,
+      "longitude": -46.53333
+    },
+    {
+      "name": "Guaymas",
+      "country": "MX",
+      "count": 1
+    },
+    {
+      "name": "Guwahati",
+      "country": "IN",
+      "count": 1,
+      "latitude": 26.1844,
+      "longitude": 91.7458
+    },
+    {
+      "name": "Ha Tinh",
+      "country": "VN",
+      "count": 1,
+      "latitude": 18.34282,
+      "longitude": 105.90569
+    },
+    {
+      "name": "Hanoi",
+      "country": "VN",
+      "count": 1,
+      "latitude": 21.0245,
+      "longitude": 105.84117
+    },
+    {
+      "name": "Harbin",
+      "country": "CN",
+      "count": 1,
+      "latitude": 45.75,
+      "longitude": 126.65
+    },
+    {
+      "name": "Hebron",
+      "country": "US",
+      "count": 1,
+      "latitude": 41.65788,
+      "longitude": -72.36592
+    },
+    {
+      "name": "Hoi An",
+      "country": "VN",
+      "count": 1,
+      "latitude": 15.87944,
+      "longitude": 108.335
+    },
+    {
+      "name": "Hong Linh",
+      "country": "VN",
+      "count": 1,
+      "latitude": 18.52861,
+      "longitude": 105.70636
+    },
+    {
+      "name": "Idaho Springs",
+      "country": "US",
+      "count": 1,
+      "latitude": 39.74249,
+      "longitude": -105.51361
+    },
+    {
+      "name": "Incheon",
+      "country": "KR",
+      "count": 1,
+      "latitude": 37.45646,
+      "longitude": 126.70515
+    },
+    {
+      "name": "Islamabad",
+      "country": "PK",
+      "count": 1,
+      "latitude": 33.72148,
+      "longitude": 73.04329
+    },
+    {
+      "name": "Jaguarao",
+      "country": "BR",
+      "count": 1,
+      "latitude": -32.56611,
+      "longitude": -53.37583
+    },
+    {
+      "name": "Jaipur",
+      "country": "IN",
+      "count": 1,
+      "latitude": 26.91962,
+      "longitude": 75.78781
+    },
+    {
+      "name": "Jakarta",
+      "country": "ID",
+      "count": 1,
+      "latitude": -6.21462,
+      "longitude": 106.84513
+    },
+    {
+      "name": "Jiaxing",
+      "country": "CN",
+      "count": 1,
+      "latitude": 30.7522,
+      "longitude": 120.75
+    },
+    {
+      "name": "Jinan",
+      "country": "CN",
+      "count": 1,
+      "latitude": 36.66833,
+      "longitude": 116.99722
+    },
+    {
+      "name": "Kota Tinggi",
+      "country": "MY",
+      "count": 1,
+      "latitude": 1.7381,
+      "longitude": 103.8999
+    },
+    {
+      "name": "Krakow",
+      "country": "PL",
+      "count": 1,
+      "latitude": 50.06143,
+      "longitude": 19.93658
+    },
+    {
+      "name": "Kunming",
+      "country": "CN",
+      "count": 1,
+      "latitude": 25.03889,
+      "longitude": 102.71833
+    },
+    {
+      "name": "Lahore",
+      "country": "PK",
+      "count": 1,
+      "latitude": 31.558,
+      "longitude": 74.35071
+    },
+    {
+      "name": "Lang Son",
+      "country": "VN",
+      "count": 1,
+      "latitude": 21.85264,
+      "longitude": 106.76101
+    },
+    {
+      "name": "Las Vegas Valley",
+      "country": "US",
+      "count": 1
+    },
+    {
+      "name": "Leeds",
+      "country": "GB",
+      "count": 1,
+      "latitude": 53.79648,
+      "longitude": -1.54785
+    },
+    {
+      "name": "Liege",
+      "country": "BE",
+      "count": 1,
+      "latitude": 50.63373,
+      "longitude": 5.56749
+    },
+    {
+      "name": "Limeira",
+      "country": "BR",
+      "count": 1,
+      "latitude": -22.56472,
+      "longitude": -47.40167
+    },
+    {
+      "name": "Linyi",
+      "country": "CN",
+      "count": 1,
+      "latitude": 35.06306,
+      "longitude": 118.34278
+    },
+    {
+      "name": "Lishui",
+      "country": "CN",
+      "count": 1,
+      "latitude": 28.46042,
+      "longitude": 119.91029
+    },
+    {
+      "name": "Ludhiana",
+      "country": "IN",
+      "count": 1,
+      "latitude": 30.91204,
+      "longitude": 75.85379
+    },
+    {
+      "name": "Madrid",
+      "country": "ES",
+      "count": 1,
+      "latitude": 40.4165,
+      "longitude": -3.70256
+    },
+    {
+      "name": "Makkah",
+      "country": "SA",
+      "count": 1,
+      "latitude": 21.42664,
+      "longitude": 39.82563
+    },
+    {
+      "name": "Manila",
+      "country": "PH",
+      "count": 1,
+      "latitude": 14.6042,
+      "longitude": 120.9822
+    },
+    {
+      "name": "Maracaibo",
+      "country": "VE",
+      "count": 1,
+      "latitude": 10.64232,
+      "longitude": -71.61089
+    },
+    {
+      "name": "Minato City",
+      "country": "JP",
+      "count": 1,
+      "latitude": 35.6581,
+      "longitude": 139.7515
+    },
+    {
+      "name": "Monte Chingolo",
+      "country": "AR",
+      "count": 1,
+      "latitude": -34.7296,
+      "longitude": -58.35421
+    },
+    {
+      "name": "Montreal",
+      "country": "CA",
+      "count": 1,
+      "latitude": 45.50884,
+      "longitude": -73.58781
+    },
+    {
+      "name": "Moses Lake",
+      "country": "US",
+      "count": 1,
+      "latitude": 47.13014,
+      "longitude": -119.27808
+    },
+    {
+      "name": "Multan",
+      "country": "PK",
+      "count": 1,
+      "latitude": 30.19679,
+      "longitude": 71.47824
+    },
+    {
+      "name": "Mumbai",
+      "country": "IN",
+      "count": 1,
+      "latitude": 19.07283,
+      "longitude": 72.88261
+    },
+    {
+      "name": "Muscat",
+      "country": "OM",
+      "count": 1,
+      "latitude": 23.58413,
+      "longitude": 58.40778
+    },
+    {
+      "name": "My Tho",
+      "country": "VN",
+      "count": 1,
+      "latitude": 10.36004,
+      "longitude": 106.35996
+    },
+    {
+      "name": "Nagoya",
+      "country": "JP",
+      "count": 1,
+      "latitude": 35.18147,
+      "longitude": 136.90641
+    },
+    {
+      "name": "Nairobi",
+      "country": "KE",
+      "count": 1,
+      "latitude": -1.28333,
+      "longitude": 36.81667
+    },
+    {
+      "name": "Najaf",
+      "country": "IQ",
+      "count": 1,
+      "latitude": 32.02594,
+      "longitude": 44.34625
+    },
+    {
+      "name": "Nam Djinh",
+      "country": "VN",
+      "count": 1
+    },
+    {
+      "name": "Nanchong",
+      "country": "CN",
+      "count": 1,
+      "latitude": 30.79508,
+      "longitude": 106.08473
+    },
+    {
+      "name": "Narayanganj",
+      "country": "BD",
+      "count": 1,
+      "latitude": 23.61352,
+      "longitude": 90.50298
+    },
+    {
+      "name": "Nassau",
+      "country": "BS",
+      "count": 1,
+      "latitude": 25.05823,
+      "longitude": -77.34306
+    },
+    {
+      "name": "Neihu District",
+      "country": "TW",
+      "count": 1
+    },
+    {
+      "name": "Nha Trang",
+      "country": "VN",
+      "count": 1,
+      "latitude": 12.24507,
+      "longitude": 109.19432
+    },
+    {
+      "name": "Okayama",
+      "country": "JP",
+      "count": 1,
+      "latitude": 34.65,
+      "longitude": 133.93333
+    },
+    {
+      "name": "Oruro",
+      "country": "BO",
+      "count": 1,
+      "latitude": -17.97153,
+      "longitude": -67.0932
+    },
+    {
+      "name": "Osaka",
+      "country": "JP",
+      "count": 1,
+      "latitude": 34.69379,
+      "longitude": 135.50107
+    },
+    {
+      "name": "Osasco",
+      "country": "BR",
+      "count": 1,
+      "latitude": -23.5325,
+      "longitude": -46.79167
+    },
+    {
+      "name": "Ostrava",
+      "country": "CZ",
+      "count": 1,
+      "latitude": 49.83465,
+      "longitude": 18.28204
+    },
+    {
+      "name": "Padua",
+      "country": "IT",
+      "count": 1,
+      "latitude": 45.40797,
+      "longitude": 11.88586
+    },
+    {
+      "name": "Pembroke Pines",
+      "country": "US",
+      "count": 1,
+      "latitude": 26.00315,
+      "longitude": -80.22394
+    },
+    {
+      "name": "Penaflor",
+      "country": "CL",
+      "count": 1,
+      "latitude": -33.60627,
+      "longitude": -70.87649
+    },
+    {
+      "name": "Petrolina",
+      "country": "BR",
+      "count": 1,
+      "latitude": -9.39861,
+      "longitude": -40.50083
+    },
+    {
+      "name": "Phnom Penh",
+      "country": "KH",
+      "count": 1,
+      "latitude": 11.56245,
+      "longitude": 104.91601
+    },
+    {
+      "name": "Phu Quoc",
+      "country": "VN",
+      "count": 1,
+      "latitude": 10.22409,
+      "longitude": 103.97156
+    },
+    {
+      "name": "Ponte Nova",
+      "country": "BR",
+      "count": 1,
+      "latitude": -20.41639,
+      "longitude": -42.90861
+    },
+    {
+      "name": "Poole",
+      "country": "GB",
+      "count": 1,
+      "latitude": 50.71429,
+      "longitude": -1.98458
+    },
+    {
+      "name": "Port Harcourt",
+      "country": "NG",
+      "count": 1,
+      "latitude": 4.77742,
+      "longitude": 7.0134
+    },
+    {
+      "name": "Port Said",
+      "country": "EG",
+      "count": 1,
+      "latitude": 31.26531,
+      "longitude": 32.3019
+    },
+    {
+      "name": "Portland",
+      "country": "US",
+      "count": 1,
+      "latitude": 45.52345,
+      "longitude": -122.67621
+    },
+    {
+      "name": "Porto Alegre",
+      "country": "BR",
+      "count": 1,
+      "latitude": -30.03283,
+      "longitude": -51.23019
+    },
+    {
+      "name": "Puli Township",
+      "country": "TW",
+      "count": 1
+    },
+    {
+      "name": "Qiannan Buyei and Miao Autonomous Prefecture",
+      "country": "CN",
+      "count": 1
+    },
+    {
+      "name": "Qingdao",
+      "country": "CN",
+      "count": 1,
+      "latitude": 36.06488,
+      "longitude": 120.38042
+    },
+    {
+      "name": "Quang Tri",
+      "country": "VN",
+      "count": 1
+    },
+    {
+      "name": "Quezon City",
+      "country": "PH",
+      "count": 1,
+      "latitude": 14.6488,
+      "longitude": 121.0509
+    },
+    {
+      "name": "Rabat",
+      "country": "MA",
+      "count": 1,
+      "latitude": 34.01325,
+      "longitude": -6.83255
+    },
+    {
+      "name": "Rajshahi",
+      "country": "BD",
+      "count": 1,
+      "latitude": 24.374,
+      "longitude": 88.60114
+    },
+    {
+      "name": "Rio de Janeiro",
+      "country": "BR",
+      "count": 1,
+      "latitude": -22.90642,
+      "longitude": -43.18223
+    },
+    {
+      "name": "Saint-Martin-d'Heres",
+      "country": "FR",
+      "count": 1,
+      "latitude": 45.1787,
+      "longitude": 5.76281
+    },
+    {
+      "name": "Samarkand",
+      "country": "UZ",
+      "count": 1,
+      "latitude": 39.65456,
+      "longitude": 66.96445
+    },
+    {
+      "name": "San Angelo",
+      "country": "US",
+      "count": 1,
+      "latitude": 31.46377,
+      "longitude": -100.43704
+    },
+    {
+      "name": "Sanming",
+      "country": "CN",
+      "count": 1,
+      "latitude": 26.24861,
+      "longitude": 117.61861
+    },
+    {
+      "name": "Santana do Ipanema",
+      "country": "BR",
+      "count": 1,
+      "latitude": -9.37833,
+      "longitude": -37.24528
+    },
+    {
+      "name": "Sanya",
+      "country": "CN",
+      "count": 1,
+      "latitude": 18.25435,
+      "longitude": 109.50947
+    },
+    {
+      "name": "Sao Paulo",
+      "country": "BR",
+      "count": 1,
+      "latitude": -23.5475,
+      "longitude": -46.63611
+    },
+    {
+      "name": "Schriesheim",
+      "country": "DE",
+      "count": 1,
+      "latitude": 49.47372,
+      "longitude": 8.6636
+    },
+    {
+      "name": "Sfax",
+      "country": "TN",
+      "count": 1,
+      "latitude": 34.74056,
+      "longitude": 10.76028
+    },
+    {
+      "name": "Shinagawa City",
+      "country": "JP",
+      "count": 1
+    },
+    {
+      "name": "Sorong",
+      "country": "ID",
+      "count": 1,
+      "latitude": -0.87956,
+      "longitude": 131.26104
+    },
+    {
+      "name": "South Burlington",
+      "country": "US",
+      "count": 1,
+      "latitude": 44.46699,
+      "longitude": -73.17096
+    },
+    {
+      "name": "Suzhou",
+      "country": "CN",
+      "count": 1,
+      "latitude": 31.30408,
+      "longitude": 120.59538
+    },
+    {
+      "name": "Tacna",
+      "country": "PE",
+      "count": 1,
+      "latitude": -18.01465,
+      "longitude": -70.25362
+    },
+    {
+      "name": "Tambov",
+      "country": "RU",
+      "count": 1,
+      "latitude": 52.73632,
+      "longitude": 41.44102
+    },
+    {
+      "name": "Tanza",
+      "country": "PH",
+      "count": 1,
+      "latitude": 14.6753,
+      "longitude": 120.9389
+    },
+    {
+      "name": "Tashkent",
+      "country": "UZ",
+      "count": 1,
+      "latitude": 41.26465,
+      "longitude": 69.21627
+    },
+    {
+      "name": "Tecamac de Felipe Villanueva",
+      "country": "MX",
+      "count": 1,
+      "latitude": 19.71306,
+      "longitude": -98.96833
+    },
+    {
+      "name": "Teresina",
+      "country": "BR",
+      "count": 1,
+      "latitude": -5.08917,
+      "longitude": -42.80194
+    },
+    {
+      "name": "Tra Vinh",
+      "country": "VN",
+      "count": 1,
+      "latitude": 9.94719,
+      "longitude": 106.34225
+    },
+    {
+      "name": "Tu Son",
+      "country": "VN",
+      "count": 1,
+      "latitude": 21.1,
+      "longitude": 105.96667
+    },
+    {
+      "name": "Tucacas",
+      "country": "VE",
+      "count": 1,
+      "latitude": 10.79006,
+      "longitude": -68.32564
+    },
+    {
+      "name": "Ulaanbaatar",
+      "country": "MN",
+      "count": 1
+    },
+    {
+      "name": "Ungaran",
+      "country": "ID",
+      "count": 1,
+      "latitude": -7.13972,
+      "longitude": 110.405
+    },
+    {
+      "name": "Vadodara",
+      "country": "IN",
+      "count": 1,
+      "latitude": 22.29941,
+      "longitude": 73.20812
+    },
+    {
+      "name": "Villa Elisa",
+      "country": "AR",
+      "count": 1,
+      "latitude": -32.1632,
+      "longitude": -58.40082
+    },
+    {
+      "name": "Vinh Yen",
+      "country": "VN",
+      "count": 1,
+      "latitude": 21.30891,
+      "longitude": 105.60489
+    },
+    {
+      "name": "Waterford",
+      "country": "IE",
+      "count": 1,
+      "latitude": 52.25833,
+      "longitude": -7.11194
+    },
+    {
+      "name": "Weifang",
+      "country": "CN",
+      "count": 1,
+      "latitude": 36.71,
+      "longitude": 119.10194
+    },
+    {
+      "name": "Weihai",
+      "country": "CN",
+      "count": 1,
+      "latitude": 37.50914,
+      "longitude": 122.11356
+    },
+    {
+      "name": "Wenzhou",
+      "country": "CN",
+      "count": 1,
+      "latitude": 27.99942,
+      "longitude": 120.66682
+    },
+    {
+      "name": "Wuhan",
+      "country": "CN",
+      "count": 1,
+      "latitude": 30.58333,
+      "longitude": 114.26667
+    },
+    {
+      "name": "Xi'An",
+      "country": "CN",
+      "count": 1,
+      "latitude": 34.25833,
+      "longitude": 108.92861
+    },
+    {
+      "name": "Xiamen",
+      "country": "CN",
+      "count": 1,
+      "latitude": 24.47979,
+      "longitude": 118.08187
+    },
+    {
+      "name": "Zamora",
+      "country": "MX",
+      "count": 1,
+      "latitude": 18.58101,
+      "longitude": -95.48361
+    },
+    {
+      "name": "Zhubei City",
+      "country": "TW",
+      "count": 1
+    },
+    {
+      "name": "Zurich",
+      "country": "CH",
+      "count": 1,
+      "latitude": 47.36667,
+      "longitude": 8.55
+    }
+  ]
 }
