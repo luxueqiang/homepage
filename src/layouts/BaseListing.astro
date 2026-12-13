@@ -55,8 +55,20 @@ const groups = collection === "publications" ? [
         heading: chinese ? "参与项目" : "Projects as Participant",
         items: sortedEntries.filter((entry: CollectionEntry<"projects" | "projectsZh">) => entry.data.role === "participant"),
     },
+] : collection === "talks" ? [
+    {
+        heading: chinese ? "特邀报告" : "Invited Talks",
+        items: sortedEntries.filter((entry: CollectionEntry<"talks" | "talksZh">) => entry.data.presentation_type === "invited"),
+    },
+    {
+        heading: chinese ? "普通参会口头报告" : "Contributed Oral Presentations",
+        items: sortedEntries.filter((entry: CollectionEntry<"talks" | "talksZh">) => entry.data.presentation_type === "contributed"),
+    },
 ] : [{ heading: undefined, items: sortedEntries }];
-const grouped = collection === "publications" || collection === "projects";
+const grouped = collection === "publications" || collection === "projects" || collection === "talks";
+const emptyGroupText = collection === "talks"
+    ? (chinese ? "暂无已列出的报告。" : "No presentations listed.")
+    : (chinese ? "暂无已列出的项目。" : "No projects listed.");
 ---
 
 <BaseLayout title={title}>
@@ -67,11 +79,11 @@ const grouped = collection === "publications" || collection === "projects";
         </header>
     )}
 
-    {groups.map(({ heading, items }) => (!heading || items.length > 0 || collection === "projects") && (
+    {groups.map(({ heading, items }) => (collection !== "publications" || items.length > 0) && (
         <section class:list={["item-list content-list", { "grouped-list": grouped, "publication-list": collection === "publications" }]} aria-label={heading}>
             {heading && <h2 class="title-lg content-section-title">{heading}</h2>}
             {heading && !items.length && (
-                <p class="card-desc">{chinese ? "暂无已列出的项目。" : "No projects listed."}</p>
+                <p class="card-desc">{emptyGroupText}</p>
             )}
             {items.map((entry: any) => {
                 const item = getListingItem(entry);

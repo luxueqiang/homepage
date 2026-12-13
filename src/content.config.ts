@@ -25,6 +25,7 @@ const publications = {
 const talks = {
     schema: z.object({
         title: z.string(),
+        presentation_type: z.enum(["invited", "contributed"]),
         date: z.string().optional(),
         event: z.string().optional(),
         external_url: z.string().optional(),
