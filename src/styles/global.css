@@ -299,6 +299,8 @@ a:hover,
     display: contents;
 }
 
+.publication-list .card-meta,
+.publication-list .card-byline,
 .publication-meta,
 .publication-meta .card-byline {
     display: grid;
@@ -311,14 +313,6 @@ a:hover,
 .publication-meta .card-byline {
     max-width: 100%;
     color: color-mix(in srgb, var(--foreground) 75%, transparent);
-}
-
-.publication-list .card-byline {
-    display: block;
-}
-
-.publication-list .card-byline > span + span {
-    margin-inline-start: 1.25rem;
 }
 
 .publication-list .card-meta,
@@ -346,10 +340,6 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
 .publication-list .byline-date,
 .publication-meta .byline-date {
     font-style: normal;
-}
-
-.publication-list .card-meta > [data-citation-doi] {
-    flex-basis: 100%;
 }
 
 .grouped-list + .grouped-list {
