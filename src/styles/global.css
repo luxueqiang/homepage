@@ -89,8 +89,9 @@ h3,
     color: var(--foreground);
 }
 
-/* Grouped content headings */
-.content-section-title {
+/* Content section headings */
+.content-section-title,
+.prose h2 {
     border-bottom: 1px solid var(--border);
     font-size: 1rem;
     font-style: italic;
@@ -620,14 +621,6 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
     margin-bottom: 2rem;
 }
 
-.section-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--foreground);
-    margin-bottom: 1rem;
-}
-
 
 /* ===========================================
    PROSE (Content Typography)
@@ -648,12 +641,9 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
 }
 
 .prose h2 {
-    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     margin: 2rem 0 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
 }
 
 .prose h3 {

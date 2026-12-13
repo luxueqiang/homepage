@@ -19,14 +19,17 @@ if (!cvEntry) {
 }
 
 const { Content } = await render(cvEntry);
-const { pageTitle, pageSubtitle, experience = [], education = [] } = cvEntry.data;
+const { pageTitle, pageSubtitle, pdfUrl, experience = [], education = [] } = cvEntry.data;
 const title = pageTitle ?? PAGES.cv.title;
 const subtitle = pageSubtitle ?? PAGES.cv.subtitle;
 ---
 
 <BaseLayout title={title}>
     <header class="page-header">
-        <h1 class="page-title">{title}</h1>
+        <div class="flex flex-wrap items-baseline gap-x-4">
+            <h1 class="page-title">{title}</h1>
+            {pdfUrl && <a href={pdfUrl} class="content-link">{chinese ? "[下载完整简历（PDF）]" : "[Download full CV (PDF)]"}</a>}
+        </div>
         <p class="page-subtitle">{subtitle}</p>
     </header>
 
@@ -34,7 +37,7 @@ const subtitle = pageSubtitle ?? PAGES.cv.subtitle;
         {
             experience.length > 0 && (
                 <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
+                    <h2 class="title-lg content-section-title mb-4">
                         {chinese ? "工作经历" : "Professional Experience"}
                     </h2>
                     <Timeline items={experience.map(exp => ({
@@ -50,7 +53,7 @@ const subtitle = pageSubtitle ?? PAGES.cv.subtitle;
         {
             education.length > 0 && (
                 <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
+                    <h2 class="title-lg content-section-title mb-4">
                         {chinese ? "教育经历" : "Education"}
                     </h2>
                     <Timeline items={education.map(edu => ({

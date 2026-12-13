@@ -80,6 +80,7 @@ const cv = {
     schema: z.object({
         pageTitle: z.string().optional(),
         pageSubtitle: z.string().optional(),
+        pdfUrl: z.string().url().optional(),
         experience: z.array(z.object({
             role: z.string(),
             institution: z.string(),
