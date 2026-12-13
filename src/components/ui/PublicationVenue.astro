@@ -23,8 +23,8 @@ function formatRank(tier: number) {
     <strong class="font-bold">{name}</strong>{details}
     {ranking && (
         <span class="journal-rankings">
-            {` · ${chinese ? "中科院" : "CAS"} 2025 ${formatRank(ranking.casTier)}`}{ranking.casTop && <>{chinese ? "（" : " ("}<strong>TOP</strong>{chinese ? "）" : ")"}</>}
-            {` · ${chinese ? "新锐" : "Xinrui"} 2026 ${formatRank(ranking.xinruiTier)}`}{ranking.xinruiTop && <>{chinese ? "（" : " ("}<strong>TOP</strong>{chinese ? "）" : ")"}</>}
+            {` · ${chinese ? "中科院（2025）" : "CAS (2025)"} ${formatRank(ranking.casTier)}`}{ranking.casTop && <>{chinese ? "（" : " ("}<strong>TOP</strong>{chinese ? "）" : ")"}</>}
+            {` · ${chinese ? "新锐（2026）" : "Xinrui (2026)"} ${formatRank(ranking.xinruiTier)}`}{ranking.xinruiTop && <>{chinese ? "（" : " ("}<strong>TOP</strong>{chinese ? "）" : ")"}</>}
         </span>
     )}
     {conference && <span>{chinese ? " · 期刊分区不适用" : " · Journal rankings N/A"}</span>}
