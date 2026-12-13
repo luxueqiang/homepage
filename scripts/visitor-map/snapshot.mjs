@@ -14,14 +14,8 @@ async function fromVisitorService() {
 async function fromGoogleAnalytics() {
     const { createVisitorReports } = await import("./ga.mjs");
     const reports = createVisitorReports({ geoNamesPath });
-    const [live, past] = await Promise.allSettled([reports.realtime(), reports.history()]);
-    if (live.status === "rejected" && past.status === "rejected") {
-        throw live.reason instanceof Error ? live.reason : new Error(String(live.reason));
-    }
-    return {
-        realtime: live.status === "fulfilled" ? live.value : null,
-        history: past.status === "fulfilled" ? past.value : null,
-    };
+    const [realtime, history] = await Promise.all([reports.realtime(), reports.history()]);
+    return { realtime, history };
 }
 
 function hasSameData(previous, next) {
@@ -38,8 +32,11 @@ try {
     console.log(useGoogleAnalytics
         ? "Generating visitor snapshot from Google Analytics..."
         : "Generating visitor snapshot from the local service...");
-    const data = useGoogleAnalytics ? await fromGoogleAnalytics() : await fromVisitorService();
-    const next = { realtime: data.realtime ?? [], history: data.history ?? [] };
+    const { realtime, history } = useGoogleAnalytics ? await fromGoogleAnalytics() : await fromVisitorService();
+    if (!Array.isArray(realtime) || !Array.isArray(history) || history.length === 0) {
+        throw new Error("Visitor report incomplete or missing historical cities; retaining the previous snapshot.");
+    }
+    const next = { realtime, history };
     const previous = existsSync(output) ? JSON.parse(readFileSync(output, "utf8")) : null;
 
     if (hasSameData(previous, next)) {
