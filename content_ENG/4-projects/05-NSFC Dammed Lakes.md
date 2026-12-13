@@ -1,6 +1,7 @@
 ---
 title: "Spatiotemporal Evolution Analysis and Risk Control of Dammed Lakes Across Their Entire Lifespan"
 slug: "nsfc-dammed-lakes-41731283"
+role: "participant"
 description: "National Natural Science Foundation of China Major Program (41731283), CNY 3 million, Completed (Excellent Assessment), Participant."
 ---
 

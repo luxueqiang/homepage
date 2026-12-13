@@ -46,20 +46,33 @@ const groups = collection === "publications" ? [
         heading: chinese ? "其他论文" : "Other Publications",
         items: sortedEntries.filter((entry: CollectionEntry<"publications" | "publicationsZh">) => !isLeadPublication(entry)),
     },
+] : collection === "projects" ? [
+    {
+        heading: chinese ? "主持项目" : "Projects as Principal Investigator",
+        items: sortedEntries.filter((entry: CollectionEntry<"projects" | "projectsZh">) => entry.data.role === "lead"),
+    },
+    {
+        heading: chinese ? "参与项目" : "Projects as Participant",
+        items: sortedEntries.filter((entry: CollectionEntry<"projects" | "projectsZh">) => entry.data.role === "participant"),
+    },
 ] : [{ heading: undefined, items: sortedEntries }];
+const grouped = collection === "publications" || collection === "projects";
 ---
 
 <BaseLayout title={title}>
     {(title || subtitle) && (
-        <header class:list={["page-header", { "publication-header": collection === "publications" }]}>
+        <header class:list={["page-header", { "grouped-header": grouped }]}>
             {title && <h1 class="page-title">{title}</h1>}
             {subtitle && <p class="page-subtitle">{subtitle}</p>}
         </header>
     )}
 
-    {groups.map(({ heading, items }) => (!heading || items.length > 0) && (
-        <section class:list={["item-list content-list", { "publication-list": collection === "publications" }]} aria-label={heading}>
-            {heading && <h2 class="title-lg publication-section-title">{heading}</h2>}
+    {groups.map(({ heading, items }) => (!heading || items.length > 0 || collection === "projects") && (
+        <section class:list={["item-list content-list", { "grouped-list": grouped, "publication-list": collection === "publications" }]} aria-label={heading}>
+            {heading && <h2 class="title-lg content-section-title">{heading}</h2>}
+            {heading && !items.length && (
+                <p class="card-desc">{chinese ? "暂无已列出的项目。" : "No projects listed."}</p>
+            )}
             {items.map((entry: any) => {
                 const item = getListingItem(entry);
                 return <BaseItemCard

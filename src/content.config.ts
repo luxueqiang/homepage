@@ -68,6 +68,7 @@ const bio = {
 const projects = {
     schema: z.object({
         title: z.string(),
+        role: z.enum(["lead", "participant"]),
         description: z.string().optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),

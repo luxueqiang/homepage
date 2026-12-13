@@ -24,8 +24,8 @@ My research aims to improve the scientific understanding of natural dam failures
 
 ## Academic Visits
 
-- **2023.06 – 2023.07**, Helmholtz-Centre Potsdam, German Research Centre for Geosciences (GFZ), Germany 🇩🇪, invited visit. [\[photo\]](https://drive.google.com/file/d/1pOPXEZa1i6nu5qap0QV_43L4eJJfWhvj/view?usp=sharing)
-- **2023.06 – 2023.07**, Illgraben, Switzerland 🇨🇭, field trip. [\[photo\]](https://drive.google.com/file/d/1ETNpYJ2uZH3z9kPiiadaM6VNMt8PJK81/view?usp=sharing)
+- **2023.06 – 2023.07**, Helmholtz-Centre Potsdam, German Research Centre for Geosciences (GFZ), Germany 🇩🇪, invited visit. [\[Photo\]](https://drive.google.com/file/d/1pOPXEZa1i6nu5qap0QV_43L4eJJfWhvj/view?usp=sharing)
+- **2023.06 – 2023.07**, Illgraben, Switzerland 🇨🇭, field trip. [\[Photo\]](https://drive.google.com/file/d/1ETNpYJ2uZH3z9kPiiadaM6VNMt8PJK81/view?usp=sharing)
 
 ---
 
