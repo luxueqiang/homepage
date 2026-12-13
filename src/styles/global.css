@@ -338,7 +338,9 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
 }
 
 .publication-list .byline-date,
-.publication-meta .byline-date {
+.publication-meta .byline-date,
+.post-list .byline-date,
+.post-meta .byline-date {
     font-style: normal;
 }
 

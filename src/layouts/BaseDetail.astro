@@ -42,7 +42,7 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
         <h1 class="page-title content-detail-title">{detail.title}</h1>
 
         {(detail.date || detail.authors || detail.extraInput || detail.doi || scholarUrl) && (
-            <div class:list={["card-meta detail-meta", { "publication-meta": collection === "publications" }]}>
+            <div class:list={["card-meta detail-meta", { "publication-meta": collection === "publications", "post-meta": collection === "posts" }]}>
                 <CardByline date={detail.date} authors={detail.authors} correspondingAuthor={detail.correspondingAuthor} />
                 {detail.extraInput && (
                     <span>
