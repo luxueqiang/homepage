@@ -8,4 +8,12 @@ export const journalRankings: Record<string, { casTier: number; casTop: boolean;
     "Journal of Geophysical Research: Earth Surface": { casTier: 2, casTop: false, xinruiTier: 2, xinruiTop: true },
     // https://www.ablesci.com/journal/detail?id=DMlxM5
     "Journal of Mountain Science": { casTier: 4, casTop: false, xinruiTier: 3, xinruiTop: false },
+    // https://www.sci365.cn/journals/journal-of-geophysical-research-solid-earth-21699313/
+    "Journal of Geophysical Research: Solid Earth": { casTier: 2, casTop: true, xinruiTier: 2, xinruiTop: true },
+    // https://www.ablesci.com/journal/detail?id=pB4EXD
+    "Communications Physics": { casTier: 1, casTop: true, xinruiTier: 1, xinruiTop: true },
+    // https://www.sci365.cn/journals/physics-of-fluids-10706631/
+    "Physics of Fluids": { casTier: 2, casTop: false, xinruiTier: 2, xinruiTop: false },
+    // https://www.sci365.cn/journals/powder-technology-00325910/
+    "Powder Technology": { casTier: 2, casTop: false, xinruiTier: 2, xinruiTop: false },
 };

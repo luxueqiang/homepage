@@ -10,9 +10,10 @@ interface Props {
 
 const { authors, correspondingAuthor } = Astro.props;
 const ownerNames = [SITE.author, "Xue-qiang Lu"];
-const corresponding = correspondingAuthor?.trim().toLowerCase();
-const markedNames = [...ownerNames, correspondingAuthor?.trim()]
-    .filter((name): name is string => Boolean(name))
+const corresponding = (correspondingAuthor?.split(/\s*(?:[,;]|\band\b)\s*/i) ?? [])
+    .map((name) => name.trim())
+    .filter(Boolean);
+const markedNames = [...ownerNames, ...corresponding]
     .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 const parts = authors.split(new RegExp(`\\b(${markedNames.join("|")})\\b`, "gi"));
 const label = languageFor(Astro.url.pathname) === "zh" ? "通讯作者" : "Corresponding author";
@@ -22,7 +23,7 @@ const label = languageFor(Astro.url.pathname) === "zh" ? "通讯作者" : "Corre
     const name = part.toLowerCase();
     const isSiteAuthor = ownerNames.some((owner) => name === owner.toLowerCase());
     const display = isSiteAuthor ? <strong class="site-author-name">{part}</strong> : part;
-    return name === corresponding ? (
+    return corresponding.some((author) => name === author.toLowerCase()) ? (
         <span class="whitespace-nowrap">
             {display}<sup title={label}><Icon name="Mail" size="1em" strokeWidth={isSiteAuthor ? 2.5 : undefined} class={isSiteAuthor ? "inline-block corresponding-author-icon" : "inline-block"} />
                 <span class="sr-only"> {label}</span>
