@@ -17,7 +17,6 @@ export interface ListingItem {
     correspondingAuthor?: string;
     isJournal?: boolean;
     extraInput?: string;
-    tags: string[];
     externalUrl?: string;
     doi?: string;
     googleScholar?: { id: string; count?: number; checked_on?: string };

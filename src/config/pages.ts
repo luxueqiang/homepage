@@ -16,11 +16,6 @@ export const PAGES: PagesConfig = {
     talks,
     projects,
     teaching,
-    tags: {
-        title: "Tags",
-        subtitle: "Explore content by topic.",
-        isActive: true,
-    },
     cv: {
         title: "Curriculum Vitae",
         subtitle: "Academic and professional history.",

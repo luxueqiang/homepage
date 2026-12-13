@@ -61,7 +61,7 @@ const groups = collection === "publications" ? [
     )}
 
     {groups.map(({ heading, icon, items }) => (!heading || items.length > 0) && (
-        <section class:list={["item-list", { "publication-list": collection === "publications" }]} aria-label={heading}>
+        <section class:list={["item-list content-list", { "publication-list": collection === "publications" }]} aria-label={heading}>
             {heading && icon && (
                 <h2 class="title-lg publication-section-title">
                     <span class="flex shrink-0" aria-hidden="true"><Icon name={icon} size="1em" /></span>
@@ -69,7 +69,7 @@ const groups = collection === "publications" ? [
                 </h2>
             )}
             {items.map((entry: any) => {
-                const item = getListingItem(entry, collection);
+                const item = getListingItem(entry);
                 return <BaseItemCard
                     {...item}
                     href={languageUrl(`/${collection}/${entry.id}`, language)}

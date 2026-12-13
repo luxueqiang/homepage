@@ -32,13 +32,6 @@ export async function alternateLanguageUrl(pathname: string) {
     const [section, slug] = path.split("/").filter(Boolean).map(decodeURIComponent);
     if (!section) return languageUrl("/", language);
     if (section === "cv") return languageUrl("/cv/", language);
-    if (section === "tags") {
-        const entries = slug
-            ? await Promise.all(activeContentSections(language).map(name => getCollection(language === "zh" ? `${name}Zh` : name)))
-            : [];
-        const hasTag = entries.flat().some(entry => entry.data.tags?.some(tag => tag.trim().toLowerCase() === slug));
-        return languageUrl(hasTag ? path : "/tags/", language);
-    }
     if (!contentSections.some(name => name === section)) return languageUrl("/", language);
     const collection = section as ContentSection;
     const targetPages = language === "zh" ? PAGES_ZH : PAGES;

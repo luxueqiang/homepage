@@ -6,28 +6,24 @@ interface Props {
     date?: string;
     authors?: string;
     correspondingAuthor?: string;
-    authorsFirst?: boolean;
 }
 
-const { date, authors, correspondingAuthor, authorsFirst } = Astro.props;
-const parts = authorsFirst ? ["authors", "date"] : ["date", "authors"];
+const { date, authors, correspondingAuthor } = Astro.props;
 ---
 
 {(date || authors) && (
     <span class="card-byline">
-        {parts.map((part) => part === "date"
-            ? date && (
-                <span class="whitespace-nowrap">
-                    <Icon name="Calendar" size="1em" class="card-meta-icon" />
-                    <span class="byline-date">{date}</span>
-                </span>
-            )
-            : authors && (
-                <span>
-                    <Icon name="User" size="1em" class="card-meta-icon" />
-                    <AuthorNames {authors} {correspondingAuthor} />
-                </span>
-            )
+        {authors && (
+            <span>
+                <Icon name="User" size="1em" class="card-meta-icon" />
+                <AuthorNames {authors} {correspondingAuthor} />
+            </span>
+        )}
+        {date && (
+            <span class="whitespace-nowrap">
+                <Icon name="Calendar" size="1em" class="card-meta-icon" />
+                <span class="byline-date">{date}</span>
+            </span>
         )}
     </span>
 )}

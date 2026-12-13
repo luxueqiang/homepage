@@ -2,7 +2,6 @@
 import { getEntry, render } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import BackLink from "../components/ui/BackLink.astro";
-import Tag from "../components/ui/Tag.astro";
 import Icon from "../components/ui/Icon.astro";
 import CitationCount from "../components/ui/CitationCount.astro";
 import CardByline from "../components/ui/CardByline.astro";
@@ -49,11 +48,11 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
     </div>
 
     <article>
-        <h1 class:list={["page-title mb-4", { "publication-title": collection === "publications" }]}>{detail.title}</h1>
+        <h1 class="page-title content-detail-title mb-4">{detail.title}</h1>
 
         {(detail.date || detail.authors || detail.extraInput || detail.doi) && (
-            <div class:list={["card-meta mb-4", { "publication-meta": collection === "publications" }]}>
-                <CardByline date={detail.date} authors={detail.authors} correspondingAuthor={detail.correspondingAuthor} authorsFirst={collection === "publications"} />
+            <div class:list={["card-meta detail-meta mb-4", { "publication-meta": collection === "publications" }]}>
+                <CardByline date={detail.date} authors={detail.authors} correspondingAuthor={detail.correspondingAuthor} />
                 {detail.extraInput && (
                     <span>
                         <Icon name="Institution" size="1em" class="card-meta-icon" />
@@ -61,14 +60,6 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
                     </span>
                 )}
                 {detail.doi && <CitationCount doi={detail.doi} googleScholar={detail.googleScholar} />}
-            </div>
-        )}
-
-        {detail.tags && detail.tags.length > 0 && (
-            <div class="flex gap-2 flex-wrap mb-4">
-                {detail.tags.map((tag: string) => (
-                    <Tag name={tag} size="sm" />
-                ))}
             </div>
         )}
 

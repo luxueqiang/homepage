@@ -10,7 +10,7 @@ const chinese = language === "zh";
 const currentPath = routePath(Astro.url.pathname).replace(/^\/zh(?=\/|$)/, "").replace(/\/$/, "") || "/";
 const chineseLabels: Record<string, string> = {
     "/": "关于我", "/publications": "论文", "/talks": "报告", "/teaching": "教学",
-    "/projects": "项目", "/posts": "博客", "/tags": "标签", "/cv": "简历",
+    "/projects": "项目", "/posts": "博客", "/cv": "简历",
 };
 const pages = chinese ? { ...PAGES, ...PAGES_ZH } : PAGES;
 const links = NAV_LINKS.filter(({ href, isActive }) => {
