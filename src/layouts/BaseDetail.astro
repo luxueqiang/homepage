@@ -41,7 +41,7 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
     <article>
         <h1 class="page-title content-detail-title">{detail.title}</h1>
 
-        {(detail.date || detail.authors || detail.extraInput || detail.doi) && (
+        {(detail.date || detail.authors || detail.extraInput || detail.doi || scholarUrl) && (
             <div class:list={["card-meta detail-meta", { "publication-meta": collection === "publications" }]}>
                 <CardByline date={detail.date} authors={detail.authors} correspondingAuthor={detail.correspondingAuthor} />
                 {detail.extraInput && (
@@ -50,15 +50,19 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
                         {detail.isJournal ? <PublicationVenue venue={detail.extraInput} conference={entry.data.publication_type === "conference"} /> : <span>{detail.extraInput}</span>}
                     </span>
                 )}
-                {detail.doi && <CitationCount doi={detail.doi} googleScholar={detail.googleScholar} />}
+                {(detail.doi || scholarUrl) && (
+                    <div class="publication-citations flex flex-wrap items-baseline gap-x-2">
+                        {detail.doi && <CitationCount doi={detail.doi} googleScholar={detail.googleScholar} />}
+                        {scholarUrl && (
+                            <a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="content-link">[Google Scholar]</a>
+                        )}
+                    </div>
+                )}
             </div>
         )}
 
         <div class="prose detail-prose">
             <Content />
-            {scholarUrl && (
-                <p><a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="content-link">[Google Scholar]</a></p>
-            )}
         </div>
 
         <div class="flex justify-between items-center mb-4">
