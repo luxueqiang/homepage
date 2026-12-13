@@ -29,11 +29,11 @@ const { title, href, publicationType, description, date, authors, correspondingA
 <article class="card">
     <div class="card-content">
         <a href={href} class="card-title">
-            {title}{publicationType && (publicationType === "conference" ? ", [C]" : ", [J]")}
+            {title}
         </a>
 
         <div class="card-meta">
-            <CardByline {date} {authors} {correspondingAuthor} />
+            <CardByline {date} {authors} {correspondingAuthor} authorsFirst={Boolean(publicationType)} />
             {extraInput && (
                 <span class:list={[{ "text-blue-700 dark:text-blue-400": isJournal }]}>
                     <Icon name="Institution" size="1em" class="card-meta-icon" />
