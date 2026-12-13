@@ -48,11 +48,11 @@ const groups = collection === "publications" ? [
     },
 ] : collection === "projects" ? [
     {
-        heading: chinese ? "主持项目" : "Projects as Principal Investigator",
+        heading: chinese ? "主持项目" : "Principal Investigator",
         items: sortedEntries.filter((entry: CollectionEntry<"projects" | "projectsZh">) => entry.data.role === "lead"),
     },
     {
-        heading: chinese ? "参与项目" : "Projects as Participant",
+        heading: chinese ? "参与项目" : "Participant",
         items: sortedEntries.filter((entry: CollectionEntry<"projects" | "projectsZh">) => entry.data.role === "participant"),
     },
 ] : collection === "talks" ? [
