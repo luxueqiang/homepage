@@ -92,6 +92,7 @@ h3,
 /* Publication section headings */
 .publication-section-title {
     border-bottom: 1px solid var(--border);
+    font-size: 1rem;
     font-style: italic;
 }
 
