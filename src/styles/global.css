@@ -330,6 +330,11 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
     font-style: italic;
 }
 
+.publication-list .byline-date,
+.publication-meta .byline-date {
+    font-style: normal;
+}
+
 .publication-list .card-meta > [data-citation-doi],
 .publication-meta > .publication-citations {
     flex-basis: 100%;
