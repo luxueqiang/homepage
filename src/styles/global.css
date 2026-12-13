@@ -318,12 +318,11 @@ a:hover,
     opacity: 0.75;
 }
 
-.publication-list .site-author-name,
-.publication-meta .site-author-name {
+:is(.publication-list, .publication-meta) :is(.site-author-name, .corresponding-author-icon) {
     color: var(--foreground);
 }
 
-html:not([data-theme="dark"]) :is(.publication-list .card-title:not(:hover), .publication-title, .publication-list .site-author-name, .publication-meta .site-author-name) {
+html:not([data-theme="dark"]) :is(.publication-list .card-title:not(:hover), .publication-title, :is(.publication-list, .publication-meta) :is(.site-author-name, .corresponding-author-icon)) {
     color: #000;
 }
 
