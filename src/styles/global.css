@@ -314,8 +314,9 @@ a:hover,
 }
 
 .publication-list .card-meta > :not(.card-byline),
-.publication-meta > :not(.card-byline) {
-    opacity: 0.75;
+.publication-meta > :not(.card-byline),
+.card-desc {
+    opacity: 0.8;
 }
 
 :is(.publication-list, .publication-meta) :is(.site-author-name, .corresponding-author-icon) {
@@ -351,7 +352,6 @@ html:not([data-theme="dark"]) :is(.publication-list .card-title:not(:hover), .pu
 .card-desc {
     font-size: 0.9rem;
     color: var(--foreground);
-    opacity: 0.8;
     line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 2;

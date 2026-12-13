@@ -15,7 +15,7 @@ const scholarCount = googleScholar && await getGoogleScholarCount(googleScholar)
 const hasScholarCount = scholarCount !== undefined;
 ---
 
-<span hidden={!hasScholarCount} class="text-blue-700 dark:text-blue-400" data-citation-doi={doi.trim().toLowerCase()} data-citation-language={language}>
+<span hidden={!hasScholarCount} data-citation-doi={doi.trim().toLowerCase()} data-citation-language={language}>
     <Icon name="CitationBars" size="1em" class="card-meta-icon" />
     {language === "zh" ? "被引" : "Cited by"}
     <span hidden class="whitespace-nowrap" data-crossref-citation>
