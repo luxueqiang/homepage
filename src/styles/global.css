@@ -299,15 +299,25 @@ a:hover,
     display: contents;
 }
 
+.publication-meta,
+.publication-meta .card-byline {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    text-align: left;
+}
+
 .publication-list .card-byline,
 .publication-meta .card-byline {
-    display: block;
     max-width: 100%;
     color: color-mix(in srgb, var(--foreground) 75%, transparent);
 }
 
-.publication-list .card-byline > span + span,
-.publication-meta .card-byline > span + span {
+.publication-list .card-byline {
+    display: block;
+}
+
+.publication-list .card-byline > span + span {
     margin-inline-start: 1.25rem;
 }
 
@@ -338,8 +348,7 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
     font-style: normal;
 }
 
-.publication-list .card-meta > [data-citation-doi],
-.publication-meta > .publication-citations {
+.publication-list .card-meta > [data-citation-doi] {
     flex-basis: 100%;
 }
 
