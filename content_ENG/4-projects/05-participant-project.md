@@ -1,5 +1,5 @@
 ---
-title: "Spatiotemporal Evolution Analysis and Risk Control of Dammed Lakes Across Their Entire Lifespan"
+title: "Spatiotemporal Evolution of **** and Risk Control of Dammed Lakes"
 slug: "nsfc-dammed-lakes-41731283"
 role: "participant"
 description: "National Natural Science Foundation of China Major Program (41731283), CNY 3 million, Completed (Excellent Assessment), Participant."
@@ -7,7 +7,7 @@ description: "National Natural Science Foundation of China Major Program (417312
 
 ## Overview
 
-National Natural Science Foundation of China (NSFC) Major Program on the spatiotemporal evolution analysis and risk control of the impact of the entire lifespan process of dammed lakes on the whole basin.
+A major NSFC project on hazard evolution and risk control associated with dammed lakes.
 
 - **Grant No.:** 41731283
 - **Funding:** CNY 3 million

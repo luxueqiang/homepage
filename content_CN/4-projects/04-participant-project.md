@@ -1,5 +1,5 @@
 ---
-title: "山地灾害大尺度动力模拟实验平台"
+title: "山地灾害大尺度****实验平台"
 slug: "cas-hkust-mountain-hazard-platform"
 role: "participant"
 description: "中国科学院与香港科技大学关键技术基础设施建设项目（KFJ-SW-YW001），2016-01 至 2024-12，2600 万元，参与。"

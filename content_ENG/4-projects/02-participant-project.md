@@ -1,5 +1,5 @@
 ---
-title: "Numerical Simulation of the Landslide–River Blockage–Dammed Lake–Outburst Flooding Disaster Chain"
+title: "Numerical Simulation of the Landslide–****–Outburst Flooding Disaster Chain"
 slug: "skhl2308-disaster-chain-simulation"
 role: "participant"
 description: "National Key Laboratory of Mountain River Conservation and Governance (Sichuan University) Open Collaboration Funding (SKHL2308), 2024.01 to 2025.12, CNY 40,000, Participant."
@@ -7,7 +7,7 @@ description: "National Key Laboratory of Mountain River Conservation and Governa
 
 ## Overview
 
-Numerical simulation of the whole disaster chain of "landslide – river blockage – dammed lake – outburst flooding".
+Numerical simulation of the full chain of processes through which landslides lead to outburst flooding.
 
 - **Grant No.:** SKHL2308
 - **Funding agency:** National Key Laboratory of Mountain River Conservation and Governance (Sichuan University)
