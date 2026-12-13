@@ -54,7 +54,7 @@ const land = import.meta.env.BASE_URL.replace(/\/$/, "") + "/visitor-map-land.sv
 
         async function update() {
             try {
-                const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
+                const response = await fetch(endpoint, { cache: "no-cache", signal: AbortSignal.timeout(8000) });
                 if (!response.ok) throw new Error("Visitor data unavailable");
                 const { realtime, history, generatedAt } = await response.json() as {
                     realtime: VisitorCity[] | null;
