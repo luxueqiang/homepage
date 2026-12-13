@@ -298,6 +298,7 @@ a:hover,
 .publication-meta .card-byline {
     display: block;
     max-width: 100%;
+    color: color-mix(in srgb, var(--foreground) 75%, transparent);
 }
 
 .publication-list .card-byline > span + span,
@@ -307,8 +308,23 @@ a:hover,
 
 .publication-list .card-meta,
 .card-meta.publication-meta {
+    opacity: 1;
     row-gap: 0;
     column-gap: 1.25rem;
+}
+
+.publication-list .card-meta > :not(.card-byline),
+.publication-meta > :not(.card-byline) {
+    opacity: 0.75;
+}
+
+.publication-list .site-author-name,
+.publication-meta .site-author-name {
+    color: var(--foreground);
+}
+
+html:not([data-theme="dark"]) :is(.publication-list .card-title:not(:hover), .publication-title, .publication-list .site-author-name, .publication-meta .site-author-name) {
+    color: #000;
 }
 
 .publication-list .byline-date,

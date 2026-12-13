@@ -49,7 +49,7 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
     </div>
 
     <article>
-        <h1 class="page-title mb-4">{detail.title}</h1>
+        <h1 class:list={["page-title mb-4", { "publication-title": collection === "publications" }]}>{detail.title}</h1>
 
         {(detail.date || detail.authors || detail.extraInput || detail.doi) && (
             <div class:list={["card-meta mb-4", { "publication-meta": collection === "publications" }]}>
