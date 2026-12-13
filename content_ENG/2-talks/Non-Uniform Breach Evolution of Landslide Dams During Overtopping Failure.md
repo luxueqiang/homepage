@@ -5,11 +5,6 @@ date: "2023-09-21"
 event: "The XIV Congress of the International Association for Engineering Geology and the Environment (IAEG XIV)"
 external_url: "https://drive.google.com/file/d/1kru0Sim46l9-f9NR4QjMCkMIOTU3yXg1/view?usp=drive_link"
 description: "Oral presentation on how overtopping erosion shapes non-uniform breach morphology in landslide dams. Paper No. B235."
-tags:
-  - "Landslide Dams"
-  - "Overtopping Failure"
-  - "Breach Morphology"
-  - "Conference"
 ---
 
 ## The Talk

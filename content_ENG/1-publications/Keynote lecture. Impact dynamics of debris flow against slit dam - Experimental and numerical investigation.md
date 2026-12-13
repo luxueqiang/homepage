@@ -11,11 +11,6 @@ google_scholar:
   id: "Bg80K9YAAAAJ:ufrVoPGSRksC"
 external_url: "https://doi.org/10.1051/e3sconf/202341506022"
 description: "This DFHM8 keynote paper develops a momentum-based model for debris-flow runup and impact load at slit dams and evaluates it against flume experiments and discrete-element simulations."
-tags:
-  - "Debris flows"
-  - "Slit dams"
-  - "Runup height"
-  - "Impact load"
 ---
 
 This DFHM8 keynote paper develops a momentum-based model for debris-flow runup and impact load at slit dams and evaluates it against flume experiments and discrete-element simulations.

@@ -13,13 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1016/j.enggeo.2022.106680"
 description: "Two large-scale field experiments compare overtopping failure with combined overtopping and seepage, examining differences in breach evolution, outburst discharge, and downstream channel change."
-tags:
-  - "Landslide dam"
-  - "Large-scale experiments"
-  - "Overtopping failure"
-  - "“Overtopping and seepage” failure"
-  - "Breach evolution"
-  - "Channel morphology"
 ---
 
 Two large-scale field experiments compare overtopping failure with combined overtopping and seepage, examining differences in breach evolution, outburst discharge, and downstream channel change.

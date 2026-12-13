@@ -30,7 +30,6 @@ export interface CV {
 export interface BasePage {
   title: string;
   description?: string;
-  tags: string[];
 }
 
 export interface Blog extends BasePage {

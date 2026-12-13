@@ -13,11 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1007/s11629-018-5312-8"
 description: "Flume experiments examine how inflow discharge and bed erodibility affect landslide-dam outburst hydrographs."
-tags:
-  - "Landslide dam"
-  - "Inflow discharge"
-  - "Erodible bed"
-  - "Outburst flood"
 ---
 
 Flume experiments examine how inflow discharge and bed erodibility affect landslide-dam outburst hydrographs.

@@ -13,11 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1016/j.enggeo.2022.106797"
 description: "The study applies a two-phase continuum model with visco-inertial rheology to simulate debris-flow dynamics."
-tags:
-  - "Debris flows"
-  - "Two-phase continuum model"
-  - "Visco-inertial rheology"
-  - "Numerical modeling"
 ---
 
 The study applies a two-phase continuum model with visco-inertial rheology to simulate debris-flow dynamics.

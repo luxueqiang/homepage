@@ -13,12 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1016/j.enggeo.2022.106763"
 description: "Flume experiments and numerical simulations examine how solitary impulse waves run up and overtop rigid dams. The study proposes a relation for overtopping volume based on wave and dam properties."
-tags:
-  - "Run up"
-  - "Overtopping volume"
-  - "GLOFs"
-  - "Solitary wave"
-  - "Rigid dam"
 ---
 
 Flume experiments and numerical simulations examine how solitary impulse waves run up and overtop rigid dams. The study proposes a relation for overtopping volume based on wave and dam properties.

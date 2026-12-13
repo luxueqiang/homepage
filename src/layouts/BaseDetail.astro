@@ -38,20 +38,11 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
 ---
 
 <BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
-    <div class="flex justify-between items-center mb-4">
-        <BackLink href={languageUrl(detail.backHref, language)} label={collection} />
-        {detail.externalUrl && (
-            <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="content-link">
-                {collection === "talks" ? "[Presentation Slides]" : "[Original Link]"}
-            </a>
-        )}
-    </div>
-
     <article>
-        <h1 class="page-title content-detail-title mb-4">{detail.title}</h1>
+        <h1 class="page-title content-detail-title">{detail.title}</h1>
 
         {(detail.date || detail.authors || detail.extraInput || detail.doi) && (
-            <div class:list={["card-meta detail-meta mb-4", { "publication-meta": collection === "publications" }]}>
+            <div class:list={["card-meta detail-meta", { "publication-meta": collection === "publications" }]}>
                 <CardByline date={detail.date} authors={detail.authors} correspondingAuthor={detail.correspondingAuthor} />
                 {detail.extraInput && (
                     <span>
@@ -63,10 +54,19 @@ const scholarUrl = scholarId && `https://scholar.google.com/citations?${new URLS
             </div>
         )}
 
-        <div class="prose">
+        <div class="prose detail-prose">
             <Content />
             {scholarUrl && (
                 <p><a href={scholarUrl} target="_blank" rel="noopener noreferrer" class="content-link">[Google Scholar]</a></p>
+            )}
+        </div>
+
+        <div class="flex justify-between items-center mb-4">
+            <BackLink href={languageUrl(detail.backHref, language)} label={collection} />
+            {detail.externalUrl && (
+                <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="content-link">
+                    {collection === "talks" ? "[Presentation Slides]" : "[Original Link]"}
+                </a>
             )}
         </div>
 

@@ -263,8 +263,12 @@ a:hover,
     text-decoration: none;
     color: var(--foreground);
     display: block;
-    margin-bottom: 0.5rem;
     transition: color 0.2s ease;
+}
+
+.card-title,
+.page-title.content-detail-title {
+    margin-bottom: 0.5rem;
 }
 
 .card-title:hover {
@@ -655,6 +659,10 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
 
 .prose p {
     margin-bottom: 1rem;
+}
+
+.detail-prose > :first-child {
+    margin-top: 0;
 }
 
 .prose ul,

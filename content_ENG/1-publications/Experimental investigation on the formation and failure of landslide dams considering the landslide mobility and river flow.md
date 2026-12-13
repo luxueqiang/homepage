@@ -13,12 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1016/j.enggeo.2024.107873"
 description: "Laboratory experiments investigate how landslide mobility and river flow shape dam formation and the subsequent failure process."
-tags:
-  - "Landslide dam"
-  - "Landslide mobility"
-  - "River flow"
-  - "Dam formation"
-  - "Dam failure"
 ---
 
 Laboratory experiments investigate how landslide mobility and river flow shape dam formation and the subsequent failure process.

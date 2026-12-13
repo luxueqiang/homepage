@@ -13,11 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1029/2024JF008048"
 description: "The study models the rheology of dense granular flows made of particles with different surface friction and examines its implications for geophysical mass flows."
-tags:
-  - "Dense granular flow"
-  - "Rheology"
-  - "Surface friction"
-  - "Geophysical mass flows"
 ---
 
 The study models the rheology of dense granular flows made of particles with different surface friction and examines its implications for geophysical mass flows.

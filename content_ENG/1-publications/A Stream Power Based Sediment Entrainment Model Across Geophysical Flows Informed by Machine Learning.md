@@ -13,11 +13,6 @@ google_scholar:
   checked_on: "2026-12-10"
 external_url: "https://doi.org/10.1029/2025WR040190"
 description: "The study uses random forest regression to develop a stream power-based model for sediment entrainment in streamflow, hyperconcentrated flow, and debris flow. On the compiled field and laboratory data, the model achieved an R² of 0.924, compared with 0.427 for the Shields-number-based model."
-tags:
-  - "Sediment entrainment"
-  - "Stream power"
-  - "Machine learning"
-  - "Debris flow"
 ---
 
 The study uses random forest regression to develop a stream power-based model for sediment entrainment in streamflow, hyperconcentrated flow, and debris flow. On the compiled field and laboratory data, the model achieved an R² of 0.924, compared with 0.427 for the Shields-number-based model.

@@ -13,12 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1029/2022JF006664"
 description: "Flume experiments and numerical modeling examine how overtopping erosion shapes landslide-dam breaches."
-tags:
-  - "Landslide Dams"
-  - "Overtopping Failure"
-  - "Breach Morphology"
-  - "Erosion"
-  - "Numerical Modeling"
 ---
 
 This study combines flume experiments and numerical modeling to investigate how overtopping flow erodes loose sediment and shapes the breach of a landslide dam. Xueqiang Lu is the corresponding author.

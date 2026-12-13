@@ -19,7 +19,6 @@ const publications = {
         external_url: z.string().optional(),
         image: z.string().optional(),
         description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
     }),
 };
 
@@ -30,7 +29,6 @@ const talks = {
         event: z.string().optional(),
         external_url: z.string().optional(),
         description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
         image: z.string().optional(),
     }),
 };
@@ -41,7 +39,6 @@ const posts = {
         date: z.string().optional(),
         description: z.string().optional(),
         author: z.string().optional(),
-        tags: z.array(z.string()).optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),
     }),
@@ -52,7 +49,6 @@ const teaching = {
         title: z.string(),
         institution: z.string().optional(),
         description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
         external_url: z.string().url().optional(),
     }),
 };
@@ -73,7 +69,6 @@ const projects = {
     schema: z.object({
         title: z.string(),
         description: z.string().optional(),
-        tags: z.array(z.string()).optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),
     }),

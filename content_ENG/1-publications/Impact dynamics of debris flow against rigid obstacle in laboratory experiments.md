@@ -13,12 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1016/j.enggeo.2021.106211"
 description: "Laboratory measurements of debris-flow impacts on a rigid obstacle compare vertical jetting and momentum-jump regimes and assess analytical predictions of runup and impact load."
-tags:
-  - "Debris flow"
-  - "Impact model"
-  - "Impact load"
-  - "Runup"
-  - "Granular-fluid flow"
 ---
 
 Laboratory measurements of debris-flow impacts on a rigid obstacle compare vertical jetting and momentum-jump regimes and assess analytical predictions of runup and impact load.

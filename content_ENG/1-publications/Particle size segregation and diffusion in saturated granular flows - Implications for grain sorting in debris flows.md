@@ -13,11 +13,6 @@ google_scholar:
   checked_on: "2026-12-09"
 external_url: "https://doi.org/10.1051/e3sconf/202341501003"
 description: "This DFHM8 paper examines particle-size segregation and diffusion in saturated granular flows and considers how these processes influence grain sorting in debris flows."
-tags:
-  - "Particle size segregation"
-  - "Diffusion"
-  - "Saturated granular flows"
-  - "Debris flows"
 ---
 
 This DFHM8 paper examines particle-size segregation and diffusion in saturated granular flows and considers how these processes influence grain sorting in debris flows.
