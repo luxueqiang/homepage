@@ -302,7 +302,9 @@ a:hover,
 .publication-list .card-meta,
 .publication-list .card-byline,
 .publication-meta,
-.publication-meta .card-byline {
+.publication-meta .card-byline,
+.talk-list .card-meta,
+.talk-meta {
     display: grid;
     gap: 0.25rem;
     min-width: 0;
@@ -340,7 +342,9 @@ html:not([data-theme="dark"]) :is(.card-title:not(:hover), .content-detail-title
 .publication-list .byline-date,
 .publication-meta .byline-date,
 .post-list .byline-date,
-.post-meta .byline-date {
+.post-meta .byline-date,
+.talk-list .byline-date,
+.talk-meta .byline-date {
     font-style: normal;
 }
 

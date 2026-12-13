@@ -80,7 +80,7 @@ const emptyGroupText = collection === "talks"
     )}
 
     {groups.map(({ heading, items }) => (collection !== "publications" || items.length > 0) && (
-        <section class:list={["item-list content-list", { "grouped-list": grouped, "publication-list": collection === "publications", "post-list": collection === "posts" }]} aria-label={heading}>
+        <section class:list={["item-list content-list", { "grouped-list": grouped, "publication-list": collection === "publications", "post-list": collection === "posts", "talk-list": collection === "talks" }]} aria-label={heading}>
             {heading && <h2 class="title-lg content-section-title">{heading}</h2>}
             {heading && !items.length && (
                 <p class="card-desc">{emptyGroupText}</p>
