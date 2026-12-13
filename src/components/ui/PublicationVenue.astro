@@ -13,18 +13,19 @@ const name = detailsStart === -1 ? venue : venue.slice(0, detailsStart);
 const details = detailsStart === -1 ? "" : venue.slice(detailsStart);
 const ranking = journalRankings[name];
 const chinese = languageFor(Astro.url.pathname) === "zh";
-
-function formatRank(tier: number) {
-    return chinese ? `${tier} 区` : `Ranking ${tier}`;
-}
+const ranks = ranking ? [
+    { label: chinese ? "中科院" : "CAS", tier: ranking.casTier, top: ranking.casTop, year: 2025 },
+    { label: chinese ? "新锐" : "Xinrui", tier: ranking.xinruiTier, top: ranking.xinruiTop, year: 2026 },
+] : [];
 ---
 
 <span>
     <strong class="font-bold">{name}</strong>{details}
-    {ranking && (
+    {ranks.length > 0 && (
         <span class="journal-rankings">
-            {` · ${chinese ? "中科院（2025）" : "CAS (2025)"} ${formatRank(ranking.casTier)}`}{ranking.casTop && <>{chinese ? "（" : " ("}<strong>TOP</strong>{chinese ? "）" : ")"}</>}
-            {` · ${chinese ? "新锐（2026）" : "Xinrui (2026)"} ${formatRank(ranking.xinruiTier)}`}{ranking.xinruiTop && <>{chinese ? "（" : " ("}<strong>TOP</strong>{chinese ? "）" : ")"}</>}
+            {ranks.map(({ label, tier, top, year }) => (
+                <>{` · ${label} ${chinese ? `${tier} 区（` : `Ranking ${tier} (`}`}{top && <><strong>TOP</strong>{chinese ? "，" : ", "}</>}{year}{chinese ? "）" : ")"}</>
+            ))}
         </span>
     )}
     {conference && <span>{chinese ? " · 期刊分区不适用" : " · Journal rankings N/A"}</span>}
