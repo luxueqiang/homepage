@@ -18,7 +18,7 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
         correspondingAuthor: d.corresponding_author,
         isJournal: Boolean(d.journal),
         extraInput: d.journal || d.event || d.institution,
-        tags: d.tags || [],
+        tags: collection === 'publications' ? [] : d.tags || [],
         externalUrl: d.external_url,
         doi: d.doi,
         googleScholar: d.google_scholar,

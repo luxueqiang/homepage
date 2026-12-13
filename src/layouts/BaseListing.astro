@@ -69,7 +69,7 @@ const groups = collection === "publications" ? [
                 </h2>
             )}
             {items.map((entry: any) => {
-                const item = getListingItem(entry);
+                const item = getListingItem(entry, collection);
                 return <BaseItemCard
                     {...item}
                     href={languageUrl(`/${collection}/${entry.id}`, language)}

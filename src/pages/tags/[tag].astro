@@ -33,7 +33,7 @@ const content = await getContentByTag(tagName);
                 date: item.data.date,
                 authors: item.data.author,
                 extraInput: item.data.journal || item.data.event || item.data.institution,
-                tags: item.data.tags,
+                tags: item.collection === "publications" ? undefined : item.data.tags,
                 externalUrl: item.data.external_url,
             };
             const href = `/${item.collection}/${item.id}`;
