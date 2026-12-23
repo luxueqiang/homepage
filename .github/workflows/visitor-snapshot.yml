@@ -2,7 +2,8 @@ name: Refresh visitor map snapshot
 
 on:
   schedule:
-    - cron: "23 1 * * *"
+    # 09:00 Beijing time (UTC+8)
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:

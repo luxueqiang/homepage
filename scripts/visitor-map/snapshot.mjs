@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const output = new URL("../../public/visitor-data.json", import.meta.url);
@@ -18,12 +18,6 @@ async function fromGoogleAnalytics() {
     return { realtime, history };
 }
 
-function hasSameData(previous, next) {
-    return Boolean(previous) &&
-        JSON.stringify(previous.realtime ?? []) === JSON.stringify(next.realtime) &&
-        JSON.stringify(previous.history ?? []) === JSON.stringify(next.history);
-}
-
 const useGoogleAnalytics = !source && Boolean(
     geoNamesPath && process.env.GOOGLE_APPLICATION_CREDENTIALS,
 );
@@ -36,16 +30,10 @@ try {
     if (!Array.isArray(realtime) || !Array.isArray(history) || history.length === 0) {
         throw new Error("Visitor report incomplete or missing historical cities; retaining the previous snapshot.");
     }
-    const next = { realtime, history };
-    const previous = existsSync(output) ? JSON.parse(readFileSync(output, "utf8")) : null;
-
-    if (hasSameData(previous, next)) {
-        console.log("Visitor data unchanged; snapshot left as is.");
-    } else {
-        const snapshot = { generatedAt: new Date().toISOString(), ...next };
-        writeFileSync(output, JSON.stringify(snapshot, null, 2) + "\n");
-        console.log(`Visitor snapshot written to ${fileURLToPath(output)}`);
-    }
+    // The timestamp records the last successful refresh, even when counts are unchanged.
+    const snapshot = { generatedAt: new Date().toISOString(), realtime, history };
+    writeFileSync(output, JSON.stringify(snapshot, null, 2) + "\n");
+    console.log(`Visitor snapshot written to ${fileURLToPath(output)}`);
 } catch (error) {
     console.warn(`Visitor snapshot not updated: ${error instanceof Error ? error.message : error}`);
     if (process.env.CI) process.exitCode = 1;
