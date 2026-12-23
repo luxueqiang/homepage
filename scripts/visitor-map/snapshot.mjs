@@ -11,10 +11,20 @@ async function fromVisitorService() {
     return response.json();
 }
 
+async function fetchReport(report) {
+    try {
+        return await report();
+    } catch (error) {
+        if (error.name !== "TimeoutError" && !/timeout|timed out/i.test(error.message)) throw error;
+        console.warn("Google Analytics report timed out. Retrying once.");
+        return report();
+    }
+}
+
 async function fromGoogleAnalytics() {
     const { createVisitorReports } = await import("./ga.mjs");
-    const reports = createVisitorReports({ geoNamesPath });
-    const [realtime, history] = await Promise.all([reports.realtime(), reports.history()]);
+    const reports = createVisitorReports({ geoNamesPath, timeoutMs: 30_000 });
+    const [realtime, history] = await Promise.all([fetchReport(reports.realtime), fetchReport(reports.history)]);
     return { realtime, history };
 }
 

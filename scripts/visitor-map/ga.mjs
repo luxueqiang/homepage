@@ -23,6 +23,7 @@ export function loadCities(geoNamesPath) {
 
 export function createVisitorReports({
     geoNamesPath,
+    timeoutMs = 10_000,
     propertyId = process.env.GA4_PROPERTY_ID || DEFAULT_PROPERTY_ID,
     streamId = process.env.GA4_STREAM_ID,
 } = {}) {
@@ -44,7 +45,7 @@ export function createVisitorReports({
                 const request = auth.request({
                     url: "https://analyticsdata.googleapis.com/v1beta/properties/" + propertyId + ":" + method,
                     method: "POST",
-                    timeout: 10000,
+                    timeout: timeoutMs,
                     data: {
                         dimensions: [{ name: "city" }, { name: "countryId" }],
                         metrics: [{ name: "activeUsers" }],
