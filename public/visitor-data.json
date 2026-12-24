@@ -1,11 +1,19 @@
 {
-  "generatedAt": "2026-12-23T15:45:58.055Z",
-  "realtime": [],
+  "generatedAt": "2026-12-24T07:15:17.739Z",
+  "realtime": [
+    {
+      "name": "Bangkok",
+      "country": "TH",
+      "count": 1,
+      "latitude": 13.75398,
+      "longitude": 100.50144
+    }
+  ],
   "history": [
     {
       "name": "Singapore",
       "country": "SG",
-      "count": 926,
+      "count": 929,
       "latitude": 1.28967,
       "longitude": 103.85007
     },
@@ -495,6 +503,13 @@
       "count": 1,
       "latitude": 39.29038,
       "longitude": -76.61219
+    },
+    {
+      "name": "Bangkok",
+      "country": "TH",
+      "count": 1,
+      "latitude": 13.75398,
+      "longitude": 100.50144
     },
     {
       "name": "Banguntapan",
