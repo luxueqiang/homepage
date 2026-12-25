@@ -1,19 +1,11 @@
 {
-  "generatedAt": "2026-12-24T07:15:17.739Z",
-  "realtime": [
-    {
-      "name": "Bangkok",
-      "country": "TH",
-      "count": 1,
-      "latitude": 13.75398,
-      "longitude": 100.50144
-    }
-  ],
+  "generatedAt": "2026-12-25T07:33:12.881Z",
+  "realtime": [],
   "history": [
     {
       "name": "Singapore",
       "country": "SG",
-      "count": 929,
+      "count": 934,
       "latitude": 1.28967,
       "longitude": 103.85007
     },
@@ -48,7 +40,7 @@
     {
       "name": "Chengdu",
       "country": "CN",
-      "count": 13,
+      "count": 14,
       "latitude": 30.66667,
       "longitude": 104.06667
     },
@@ -128,6 +120,11 @@
       "count": 6
     },
     {
+      "name": "Suginami City",
+      "country": "JP",
+      "count": 6
+    },
+    {
       "name": "Dhaka",
       "country": "BD",
       "count": 5,
@@ -147,11 +144,6 @@
       "count": 5,
       "latitude": 34.67345,
       "longitude": 112.43684
-    },
-    {
-      "name": "Suginami City",
-      "country": "JP",
-      "count": 5
     },
     {
       "name": "Amman",
@@ -267,6 +259,13 @@
       "longitude": 74.87534
     },
     {
+      "name": "Bangkok",
+      "country": "TH",
+      "count": 2,
+      "latitude": 13.75398,
+      "longitude": 100.50144
+    },
+    {
       "name": "Budapest",
       "country": "HU",
       "count": 2,
@@ -326,6 +325,13 @@
       "count": 2,
       "latitude": 3.1412,
       "longitude": 101.68653
+    },
+    {
+      "name": "Kunming",
+      "country": "CN",
+      "count": 2,
+      "latitude": 25.03889,
+      "longitude": 102.71833
     },
     {
       "name": "Manchester",
@@ -503,13 +509,6 @@
       "count": 1,
       "latitude": 39.29038,
       "longitude": -76.61219
-    },
-    {
-      "name": "Bangkok",
-      "country": "TH",
-      "count": 1,
-      "latitude": 13.75398,
-      "longitude": 100.50144
     },
     {
       "name": "Banguntapan",
@@ -921,13 +920,6 @@
       "count": 1,
       "latitude": 50.06143,
       "longitude": 19.93658
-    },
-    {
-      "name": "Kunming",
-      "country": "CN",
-      "count": 1,
-      "latitude": 25.03889,
-      "longitude": 102.71833
     },
     {
       "name": "Lahore",
