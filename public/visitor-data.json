@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-27T06:58:12.805Z",
-  "realtime": [],
+  "generatedAt": "2026-12-28T07:55:07.733Z",
+  "realtime": [
+    {
+      "name": "Singapore",
+      "country": "SG",
+      "count": 1,
+      "latitude": 1.28967,
+      "longitude": 103.85007
+    }
+  ],
   "history": [
     {
       "name": "Singapore",
@@ -75,7 +83,7 @@
     {
       "name": "Burnaby",
       "country": "CA",
-      "count": 8,
+      "count": 9,
       "latitude": 49.26636,
       "longitude": -122.95263
     },
