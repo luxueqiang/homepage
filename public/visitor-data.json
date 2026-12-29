@@ -1,19 +1,11 @@
 {
-  "generatedAt": "2026-12-28T07:55:07.733Z",
-  "realtime": [
-    {
-      "name": "Singapore",
-      "country": "SG",
-      "count": 1,
-      "latitude": 1.28967,
-      "longitude": 103.85007
-    }
-  ],
+  "generatedAt": "2026-12-29T07:59:55.539Z",
+  "realtime": [],
   "history": [
     {
       "name": "Singapore",
       "country": "SG",
-      "count": 939,
+      "count": 940,
       "latitude": 1.28967,
       "longitude": 103.85007
     },
@@ -133,6 +125,13 @@
       "count": 6
     },
     {
+      "name": "Beijing",
+      "country": "CN",
+      "count": 5,
+      "latitude": 39.9075,
+      "longitude": 116.39723
+    },
+    {
       "name": "Dhaka",
       "country": "BD",
       "count": 5,
@@ -159,13 +158,6 @@
       "count": 4,
       "latitude": 31.95522,
       "longitude": 35.94503
-    },
-    {
-      "name": "Beijing",
-      "country": "CN",
-      "count": 4,
-      "latitude": 39.9075,
-      "longitude": 116.39723
     },
     {
       "name": "Los Angeles",
