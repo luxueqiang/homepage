@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-30T07:47:13.389Z",
+  "generatedAt": "2026-12-31T07:49:31.679Z",
   "realtime": [],
   "history": [
     {
       "name": "Singapore",
       "country": "SG",
-      "count": 940,
+      "count": 941,
       "latitude": 1.28967,
       "longitude": 103.85007
     },
@@ -285,6 +285,13 @@
       "count": 2,
       "latitude": 50.43395,
       "longitude": 8.67122
+    },
+    {
+      "name": "Chongqing",
+      "country": "CN",
+      "count": 2,
+      "latitude": 29.56026,
+      "longitude": 106.55771
     },
     {
       "name": "Erbil",
@@ -648,13 +655,6 @@
       "count": 1,
       "latitude": 36.16525,
       "longitude": 1.33452
-    },
-    {
-      "name": "Chongqing",
-      "country": "CN",
-      "count": 1,
-      "latitude": 29.56026,
-      "longitude": 106.55771
     },
     {
       "name": "Chuzhou",
