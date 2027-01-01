@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T07:49:31.679Z",
+  "generatedAt": "2027-01-01T07:59:48.118Z",
   "realtime": [],
   "history": [
     {
@@ -43,6 +43,13 @@
       "count": 14,
       "latitude": 30.66667,
       "longitude": 104.06667
+    },
+    {
+      "name": "Beijing",
+      "country": "CN",
+      "count": 13,
+      "latitude": 39.9075,
+      "longitude": 116.39723
     },
     {
       "name": "Guangzhou",
@@ -123,13 +130,6 @@
       "name": "Suginami City",
       "country": "JP",
       "count": 6
-    },
-    {
-      "name": "Beijing",
-      "country": "CN",
-      "count": 5,
-      "latitude": 39.9075,
-      "longitude": 116.39723
     },
     {
       "name": "Dhaka",
