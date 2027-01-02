@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2027-01-01T07:59:48.118Z",
+  "generatedAt": "2027-01-02T07:38:29.764Z",
   "realtime": [],
   "history": [
     {
       "name": "Singapore",
       "country": "SG",
-      "count": 941,
+      "count": 944,
       "latitude": 1.28967,
       "longitude": 103.85007
     },
@@ -395,6 +395,13 @@
       "count": 2
     },
     {
+      "name": "Sanya",
+      "country": "CN",
+      "count": 2,
+      "latitude": 18.25435,
+      "longitude": 109.50947
+    },
+    {
       "name": "Shinjuku City",
       "country": "JP",
       "count": 2
@@ -709,6 +716,13 @@
       "name": "Dalat",
       "country": "VN",
       "count": 1
+    },
+    {
+      "name": "Dali",
+      "country": "CN",
+      "count": 1,
+      "latitude": 25.58474,
+      "longitude": 100.21229
     },
     {
       "name": "Damascus",
@@ -1328,13 +1342,6 @@
       "count": 1,
       "latitude": -9.37833,
       "longitude": -37.24528
-    },
-    {
-      "name": "Sanya",
-      "country": "CN",
-      "count": 1,
-      "latitude": 18.25435,
-      "longitude": 109.50947
     },
     {
       "name": "Sao Paulo",
